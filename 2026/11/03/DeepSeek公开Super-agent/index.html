@@ -278,7 +278,7 @@
             
                 <span class="meta-info-item post-update-date">
                     <i class="icon fa-solid fa-file-pen"></i>&nbsp;
-                    <span class="datetime" data-updated="Tue Nov 03 2026 14:55:13 GMT+0800">2026-11-03 14:55:13</span>
+                    <span class="datetime" data-updated="Tue Nov 03 2026 21:02:37 GMT+0800">2026-11-03 21:02:37</span>
                 </span>
             
         
@@ -336,15 +336,15 @@
 <p>并不会。Router 在推理期间攒下的多个事件，会合并成一次请求发给大模型。这些事件在 Prefill 阶段是并行计算的，多几条消息，耗时可以忽略不计。</p>
 <p><strong>继续问你，Router 怎么过滤和派发消息？</strong></p>
 <p>第一步，按消息来源、群组和白名单过滤掉噪音，剩下的候选事件再交给大模型判断要不要处理。</p>
-<p>第二步，同一个群聊话题或者同一个 PR 下面的后续消息，不用每次都找 Router 路由。Router 只在第一条消息进来时，派一个 Worker 去跟进；后面围绕这件事的所有回复，都会跳过 Router，直接交给 Worker 干活。</p>
+<p>第二步，同一个群聊话题或者同一个 PR 下面的后续消息，不用每次都找 Router 路由。<strong>Router 只在第一条消息进来时，派一个 Worker 去跟进</strong>；后面围绕这件事的所有回复，<u>都会跳过 Router，直接交给 Worker 干活</u>。</p>
 <img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261103144139394.png" style="zoom:76%;">
-<p>第三步，按需注入和召回上下文。新消息进来时，上下文里只放摘要、前后相邻的几条消息和关联 ID，超长内容先截断，模型需要全文时再调用工具读取。同时，每条消息、每个话题和每个 Worker 都绑定一个幂等 ID；如果后续消息跳过了 Router，当用户跨渠道提起某个旧任务时，Router 可以顺着关联 ID 重新读取历史记录，不必把所有任务的全量历史都常驻在上下文窗口里。</p>
+<p>第三步，按需注入和召回上下文。新消息进来时，上下文里只放摘要、前后相邻的几条消息和关联 ID，超长内容先截断，模型需要全文时再调用工具读取。同时，<strong>每条消息、每个话题和每个 Worker 都绑定一个幂等 ID</strong>；如果后续消息跳过了 Router，当用户跨渠道提起某个旧任务时，Router 可以顺着关联 ID 重新读取历史记录，不必把所有任务的全量历史都常驻在上下文窗口里。</p>
 <p><strong>继续，跑耗时任务时 Super-agent 是怎么处理的？</strong></p>
-<p>Super-agent 把同步阻塞的工具调用，改成了由 start() 和 stop() 组成的异步 ReAct 循环。模型调用 start() 启动耗时命令或子任务后，工具会返回“已启动”状态，Agent Loop 不必停在原地等待执行结果，随时可以响应新的用户消息；等后台任务执行完毕，再把最终结果作为一条新的事件消息投递回主会话，如果任务运行了很长很长时间，模型也可以调用 stop() 主动终止。</p>
+<p>Super-agent 把同步阻塞的工具调用，改成了<strong>由 start() 和 stop() 组成的异步 ReAct 循环</strong>。模型调用 start() 启动耗时命令或子任务后，工具会返回“已启动”状态，Agent Loop 不必停在原地等待执行结果，随时可以响应新的用户消息；<u>等后台任务执行完毕，再把最终结果作为一条新的事件消息投递回主会话</u>，如果任务运行了很长很长时间，模型也可以调用 stop() 主动终止。</p>
 <img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261103144200288.png" style="zoom:70%;">
 <p>需要注意的是，耗时任务在后台执行时会产生大量的中间推理和工具调用日志，如果原样输出很容易刷屏。因此，执行过程中的输出全部隔离在 Worker 内部，只在需要决策或者交付结果时由 Router 对外统一回复。</p>
 <p><strong>最后再问你，Super-agent 陷入死循环了怎么办？</strong></p>
-<p>DeepSeek Harness 为系统配置了一个 Watchdog，俗称看门狗。Watchdog 除了处理接口报错这类底层故障，还会调用大模型去检查各个 Worker 有没有实质性进展，发现异常就会介入修复。</p>
+<p>DeepSeek Harness 为系统配置了一个 <code>Watchdog</code>，俗称<strong>看门狗</strong>。Watchdog 除了处理接口报错这类底层故障，还会调用大模型去检查各个 Worker 有没有实质性进展，发现异常就会介入修复。</p>
 <img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261103144211085.png" style="zoom:60%;">
 <p>最后简单总结一下，Super-agent 解决了单会话的任务瓶颈。Router 负责和用户沟通，以及派活，Worker 负责并发干活，再配一个 Watchdog 定时巡检、自动纠偏。</p>
 
@@ -397,6 +397,22 @@
 
                 
                     <div class="post-nav border-box">
+                        
+                            <div class="prev-post">
+                                <a class="prev"
+                                   rel="prev"
+                                   href="/2026/11/18/%E5%AD%A6%E7%9F%A5%E8%AF%86%E2%80%94ConcurrentHashMap/"
+                                   title=""
+                                >
+                                    <span class="left arrow-icon flex-center">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </span>
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis"></span>
+                                        <span class="post-nav-item">Prev posts</span>
+                                    </span>
+                                </a>
+                            </div>
                         
                         
                             <div class="next-post">
