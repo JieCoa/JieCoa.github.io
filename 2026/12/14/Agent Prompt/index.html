@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Hexo Theme Keep">
+    <meta name="description" content="Hexo Theme Keep">
+    <meta name="author" content="Jie Cao">
+    
+    <title>
+        
+            Agent Prompt (持续更新中🚀) |
+        
+        Jie Cao
+    </title>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+        <link rel="shortcut icon" href="/images/github.svg">
+    
+    
+<link rel="stylesheet" href="/font/css/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/regular.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/solid.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/brands.min.css">
+
+    
+    <script class="keep-theme-configurations">
+    const KEEP = window.KEEP || {}
+    KEEP.hexo_config = {"hostname":"jiecoa.github.io","root":"/","language":"en","path":"search.json"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#0066cc","title":"Jie Cao","author":"Jie Cao","avatar":"/images/portrait.jpg","logo":null,"favicon":"/images/github.svg"},"menu":{"home":"/","archives":"/archives","Publications & Related Work":"/publications-related-work","Me":{"children":[{"about":"/about || fa-solid fa-user-graduate"}]}},"first_screen":{"enable":true,"background_img":"/images/bg.svg","background_img_dark":"/images/bg.svg","description":"人生如戏，学会享受！","hitokoto":true},"social_contact":{"enable":true,"links":{"github":"https://github.com/JieCoa","weixin":null,"qq":null,"weibo":null,"zhihu":null,"twitter":null,"x":null,"email":"13989569616@163.com","google":"https://scholar.google.com/citations?user=-2f5dJoAAAAJ&hl=zh-CN","orcid":"https://orcid.org/0009-0006-3169-9768"}},"scroll":{"progress_bar":false,"percent":false,"hide_header":true},"home":{"announcement":"My first academic paper has been accepted by npj Computational Materials!","category":false,"tag":true,"post_datetime":"updated","post_datetime_format":"YYYY-MM-DD HH:mm:ss"},"post":{"author_badge":{"enable":true,"level_badge":false,"custom_badge":"炼丹师"},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":false,"share":true,"reward":{"enable":false,"img_link":null,"text":null,"icon":null}},"code_block":{"tools":{"enable":true,"style":"default"},"highlight_theme":"default"},"toc":{"enable":true,"number":false,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":false,"site_uv":false,"site_pv":false,"page_pv":false}},"local_search":{"enable":true,"preload":true},"comment":{"enable":false,"use":"valine","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.39"},"waline":{"server_url":null,"reaction":false,"version":"3.3.2"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":false,"provider":"cdnjs"},"pjax":{"enable":true},"footer":{"since":2026,"word_count":false,"site_deploy":{"enable":true,"provider":"github","url":null},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":false,"head":["<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css\">"],"css":[null],"js":[null]},"root":"","source_data":{},"version":"4.2.5"}
+    KEEP.language_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"}
+    KEEP.language_code_block = {"copy":"Copy code","copied":"Copied","fold":"Fold code block","folded":"Folded"}
+    KEEP.language_copy_copyright = {"copy":"Copy copyright info","copied":"Copied","title":"Original post title","author":"Original post author","link":"Original post link"}
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+
+    
+        <span class="pjax-progress-bar"></span>
+        <i class="pjax-progress-icon fas fa-circle-notch fa-spin"></i>
+    
+</div>
+
+
+
+<main class="page-container border-box">
+    <!-- home first screen  -->
+    
+
+    <!-- page content -->
+    <div class="page-main-content border-box">
+        <div class="page-main-content-top">
+            
+<header class="header-wrapper">
+
+    <div class="border-box header-content">
+        <div class="left flex-start border-box">
+            
+            <a class="site-name border-box" href="/">
+               Jie Cao
+            </a>
+        </div>
+
+        <div class="right border-box">
+            <div class="pc border-box">
+                <ul class="menu-list border-box">
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/">
+                                
+                                HOME
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/archives">
+                                
+                                ARCHIVES
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/publications-related-work">
+                                
+                                PUBLICATIONS &amp; RELATED WORK
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box has-sub-menu">
+                            <a class="menu-text-color border-box" href="javascript:void(0);">
+                                
+                                ME
+                                
+                                    <i class="menu-text-color collapse-icon fa-solid fa-angle-down"></i>
+                                
+                            </a>
+                            
+                                <ul class="sub-menu-list border-box">
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/about">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                                
+                                                ABOUT
+                                            </a>
+                                        </li>
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                    
+                        <li class="menu-item search search-popup-trigger">
+                            <i class="menu-text-color fas search fa-search"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="mobile border-box flex-start">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+                
+                <div class="icon-item menu-bar">
+                    <div class="menu-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-drawer">
+        <ul class="drawer-menu-list border-box">
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/">
+                            
+                            HOME
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/archives">
+                            
+                            ARCHIVES
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/publications-related-work">
+                            
+                            PUBLICATIONS &amp; RELATED WORK
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box has-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="javascript:void(0);">
+                            
+                            ME
+                        </a>
+                        
+                            <i class="right-side collapse-icon fa-solid fa-angle-left"></i>
+                        
+                    </label>
+                    
+                        <ul class="drawer-sub-menu-list border-box">
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/about">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                            </span>
+                                        
+                                        ABOUT
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="page-main-content-middle border-box">
+
+            <div class="main-content border-box">
+                
+
+                    
+<div class="fade-in-down-animation">
+    <div class="post-page-container border-box">
+        <div class="post-content-container border-box">
+            
+
+            <div class="post-content-bottom border-box">
+                
+                    <div class="post-title">
+                        Agent Prompt (持续更新中🚀)
+                    </div>
+                
+
+                
+                    <div class="post-header border-box">
+                        
+                            <div class="avatar-box border-box">
+                                <img src="/images/portrait.jpg">
+                            </div>
+                        
+                        <div class="info-box">
+                            <div class="author border-box">
+                                <span class="name">Jie Cao</span>
+                                
+                                    <span class="author-badge">炼丹师</span>
+                                
+                            </div>
+                            <div class="meta-info border-box">
+                                
+
+<div class="post-meta-info-container border-box post">
+    <div class="post-meta-info border-box">
+        
+
+        
+            <span class="meta-info-item post-create-date">
+                <i class="icon fa-solid fa-calendar-plus"></i>&nbsp;
+                <span class="datetime">2026-12-14 17:33:58</span>
+            </span>
+
+            
+                <span class="meta-info-item post-update-date">
+                    <i class="icon fa-solid fa-file-pen"></i>&nbsp;
+                    <span class="datetime" data-updated="Mon Dec 14 2026 22:37:45 GMT+0800">2026-12-14 22:37:45</span>
+                </span>
+            
+        
+
+        
+
+        
+            <span class="post-tag meta-info-item border-box">
+                <ul class="post-tag-ul">
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Agent-Codex-Antigravity-Deepseek-HarnessGP/">Agent, Codex, Antigravity, Deepseek HarnessGP</a></li>
+                        
+                    
+                </ul>
+            </span>
+        
+
+        
+        
+            <span class="meta-info-item post-wordcount">
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>2.4k Words</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-min2read">
+                <i class="icon fas fa-clock"></i>&nbsp;<span>8 Mins</span>
+            </span>
+        
+        
+    </div>
+
+    
+</div>
+
+                            </div>
+                        </div>
+                    </div>
+                
+
+                <div class="post-content keep-markdown-body ">
+                    
+
+                    
+                         <blockquote>
+<p>参考资料：<a class="link" target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/yHYXqqzU4RKg8_rn-38B9A">https://mp.weixin.qq.com/s/yHYXqqzU4RKg8_rn-38B9A<i class="fas fa-external-link-alt"></i></a></p>
+</blockquote>
+<h2 id="gpt-63-astra"><a class="markdownIt-Anchor" href="#gpt-63-astra"></a> GPT 6.3 Astra</h2>
+<h3 id="1-只写目标别教它怎么做"><a class="markdownIt-Anchor" href="#1-只写目标别教它怎么做"></a> 1. 只写目标，别教它怎么做</h3>
+<blockquote>
+<p>以前写提示词，我们习惯写成新手操作手册。先读哪个文件，再改哪一行，最后用哪个库。</p>
+<p>到了 6.3 Astra，怎么做它比你想得周全。我们该花心思的，是 <code>做成什么样、给谁用、什么红线不能碰，以及怎么证明做完了</code>。</p>
+</blockquote>
+<h4 id="修-bug-可以直接套这个骨架示例"><a class="markdownIt-Anchor" href="#修-bug-可以直接套这个骨架示例"></a> 修 Bug 可以直接套这个骨架示例</h4>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">目标：Safari 用户可以重新把报表导出为 PDF。</span><br><span class="line">上下文：12 月 3 日发版后出的问题。复现路径是访问 /reports/42 点击导出。日志在 @logs/safari-export.txt，最后一个正常的提交是 a1f9c2e。</span><br><span class="line">产物：修复代码、一条回归测试，外加三行更新日志。</span><br><span class="line">边界：不要改对外公开的 API，不要碰 billing/ 目录。</span><br><span class="line">验收：Playwright WebKit 下复现步骤通过，全量测试全绿。如果某一部分被卡住，先把其余能做的做完，再准确告诉我哪一步没做成、为什么。</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>Pavel Rabtsevich 一个人烧了 180 亿 Token 测试过，他说换到 6.3 后最大的变化，是提示词里不再指定工具和参数，<strong>只描述想要的样子和感觉，让 Astra 自己挑工具，效果反而好很多</strong>。</p>
+</blockquote>
+<p>如果你不知道问题出在哪里，老老实实说一句“这里不对劲，我也不知道为什么，帮我一起查”，6.3 反而会去翻日志、追踪调用栈，认真做诊断。</p>
+<p>以前的提示词可以写的很长很长，现在的提示词真的可以是【许愿式编程】了。</p>
+<blockquote>
+<p>沉默王二：我只说了【我以前特别喜欢一款竞速游戏，叫做暴力摩托，我希望你直接来帮我做一款，用 GPT-6.3 Astra 的能力】，就已经能出这种级别的素材了。</p>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214220048451.png" style="zoom:50%;">
+</blockquote>
+<h3 id="2-跑到一半随时插嘴"><a class="markdownIt-Anchor" href="#2-跑到一半随时插嘴"></a> 2. 跑到一半，随时插嘴</h3>
+<p>6.3 Astra 专门强化了中途纠偏（Steer）。你把新要求插入正在跑的任务，它会把新约束立马插入到当前这一轮，原来的目标还不会丢。</p>
+<blockquote>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214220401437.png" style="zoom:50%;">
+</blockquote>
+<p>上一代模型这样干的话，效果很差，我都经常等上一轮任务结束后才干放新的约束。</p>
+<p>并且在 持久模式∞ 下，插入的约束不再排队。</p>
+<p>OpenAI 这次的发布视频，就是 Dominik Kundel 用这套办法导出来的，大部分时间都待在同一个开了持久模式的 Codex 线程里。</p>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214220627797.png" style="zoom:50%;">
+<p>第一轮，6.3 用 18 分钟给了 14 个创意，接着剪出一版带音效的初稿，花了大约 3000 万 Token，算上调研是 4000 万。</p>
+<p>睡前，Dominik Kundel 用 8 分钟连发了 5 条修改意见。最后一条给了截止时间，也放权让 GPT-6.3 Astra 把任务拆分：“可以用 Sub-agent 分而治之，所有事情加起来你有 6.5 小时的时间可以处理。”</p>
+<p>躺下 45 分钟的时候，Dominik Kundel 又掏出手机补了一条纠偏，让机械臂那场戏先用 ImageGen 出一张参考图。</p>
+<p>5.5 小时后，两版带全部修改的成片准时交付了。</p>
+<blockquote>
+<p>Terminal-Bench 4.1 上，6.3 的通过率是 <code>67.3</code>，每个任务平均花 <code>4.40</code> 刀；Claude Fable 5.2 是 <code>65.8</code>，每个任务要花 <code>49.98</code> 刀。</p>
+<p>活干得差不多，价钱差了 11 倍。</p>
+</blockquote>
+<p>很多小伙伴一换新模型，就想把推理档位拉到 max 甚至更高，我觉得完全没必要，除非是订阅额度用不完。</p>
+<p>OpenAI 的 Eric Lim 发布当晚还专门提醒过，从 <code>medium</code> 开始。官方给的数据是，<strong>medium 档在几个关键基准上同时拿到了最高分和最低的单任务成本</strong>。</p>
+<p>我觉得，需要做规划时再切 max，max 只留给那种没法用测试验证、只能靠它反复推演的任务。</p>
+<h3 id="3-精简-agentsmd"><a class="markdownIt-Anchor" href="#3-精简-agentsmd"></a> 3. 精简 <a class="link" target="_blank" rel="noopener" href="http://AGENTS.md">AGENTS.md<i class="fas fa-external-link-alt"></i></a></h3>
+<p>以前模型没有足够智能的时候，我们习惯在 <code>AGENTS.md</code> 里一条一条打补丁。</p>
+<p>OpenAI 给 6.3 写的提示词指南里，一上来就<strong>建议我们把那些宽泛的格式、代码风格和前端设计规则，一条一条删掉试试</strong>。</p>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214221456781.png" style="zoom:40%;">
+<p>说人话就是，以前的那套规则套在 GPT-6.3 Astra 身上，会把一个更聪明的模型降智成了一个垃圾模型。</p>
+<p>最该先删的，是“每次回复结尾都写总结和下一步”、“用列表排版”这种，还有长篇大论的通用代码风格和几十行的前端审美规则。</p>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214221633583.png" style="zoom:60%;">
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">当用户对你的工作提出质疑时，客观评估反馈本身是否合理。如果你的推理依然成立，就阐明理由，坚持自己的判断。如果不确定，就进一步调查。如果你错了，就承认具体错误并加以纠正。</span><br></pre></td></tr></table></figure>
+<h4 id="提示词"><a class="markdownIt-Anchor" href="#提示词"></a> 【提示词】</h4>
+<p>删的时候直接让 Codex 读官方指南，自己审查规则，提示词可以用这个。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">请先阅读 https://learn.chatgpt.com/guides/best-practices 里关于 AGENTS.md 的建议。</span><br><span class="line"></span><br><span class="line">然后对照指南，审查当前生效的全局和项目级 AGENTS.md。</span><br><span class="line"></span><br><span class="line">请按文件与行号逐条标出以下内容：</span><br><span class="line">1. 可以尝试删掉的宽泛格式、代码风格或前端设计规则，按对你的限制程度从高到低排序。</span><br><span class="line">2. 已经过时、重复或者互相冲突的规则。</span><br><span class="line">3. 只在特定任务里才需要，却要求每次都执行的规则。</span><br><span class="line">4. 只适用于某个模块，可以挪到子目录的规则。</span><br><span class="line"></span><br><span class="line">每一条请引用我原来的写法，说明理由，再给出最小化的修改建议。</span><br><span class="line">安全规则和权限限制请单独列出，绝对不要改动。先给我看方案，暂时不要修改任何文件。</span><br></pre></td></tr></table></figure>
+<p>等它把方案列出来，你审查一遍后，就可以精简了。谨慎一点的做法是，拿同样的任务对比一下删改前后的效果。</p>
+<p>OpenAI 在指南里顺手公开了几句自家 Codex 的系统提示词，其中三条专治老毛病，比如说被用户一质疑就认怂，遇到一个难解决的就卡死，跑长任务时一声不吭、甚至失联。</p>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214222502735.png" style="zoom:40%;">
+<p>看看你的 Codex 犯哪个毛病，就挑对应的那条补进 <code>AGENTS.md</code> 里试试。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">## 工作风格</span><br><span class="line">- 当我质疑你的方案时，按事实和逻辑判断。如果原本的推理站得住，就据理力争；如果不确定，先去查证再回答；如果确实错了，直接指出具体错在哪里并修正。</span><br><span class="line">- 如果当前做法遇到阻碍，在任务范围内换一条路线继续推进。只有遇到我明确的指令、合规的要求，或者绕不开的真实技术依赖时，才停下来。</span><br><span class="line">- 跑长任务时，大约每 60 秒在自然的节点汇报一次简短进度，汇报完继续干。等结果的时候没有新进展，可以跳过。</span><br></pre></td></tr></table></figure>
+<h3 id="4-原生支持视觉和听觉理解"><a class="markdownIt-Anchor" href="#4-原生支持视觉和听觉理解"></a> 4. 原生支持视觉和听觉理解</h3>
+<p>6.3 之前，模型处理音视频都得靠外挂。音频先转文字，视频得先抽几张截图。6.3 是把声音和画面直接当 Token 吃进去，语气、背景音乐、动作连不连贯，它都能感知到。</p>
+<blockquote>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214223107704.png" style="zoom:35%;">
+</blockquote>
+<p>用 Codex 做动效、小游戏或者 Remotion 视频，提示词末尾加上这段。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">每次渲染完，先带着声音把完整片段从头到尾看一遍，再向我汇报。</span><br><span class="line">重点检查：帧与帧之间的运动是否顺滑，有没有抖动或帧率不匹配；接触点是否自然，比如脚有没有踩实、手指有没有落在琴键上；音效是否和画面上的动作对得上；屏幕上的文字是否清晰，并且停留 2 秒以上。</span><br><span class="line">把发现的问题按时间戳列出来，修完再重新渲染。只有完整回看第二遍也没发现新问题，才算完成。</span><br></pre></td></tr></table></figure>
+<p>这样复刻一个视频变得非常简单，你把一个你想复刻的视频链接丢给 Codex，然后告诉它你的目标，它会自己去读取视频，然后学习视频的风格。</p>
+<img lazyload alt="image" data-src="http://typora-image-management.oss-cn-hangzhou.aliyuncs.com/img_260809/image-20261214223303575.png" style="zoom:50%;">
+<p>很快就能帮你复刻一个，这下视频制作的门槛就更低了。甚至不需要 Skill 了。</p>
+<h3 id="5-设计和-3d更是无敌"><a class="markdownIt-Anchor" href="#5-设计和-3d更是无敌"></a> 5. 设计和 3D，更是无敌</h3>
+<p>3D 是 GPT-6.3 Astra 和其他模型拉开差距最大的地方。它能写 Blender 的 Python 脚本和 Three.js，能自己生成素材，还能自己玩自己做出来的游戏。</p>
+<blockquote>
+<p>发布当晚播放量最高的演示，来自 OpenAI 训练这个模型的 Sharif Shameem。旧金山的 Sutro Baths 在 1966 年烧毁，几乎没留下任何影像。6.3 先去找了历史建筑图纸和几百张老照片，再用 Blender 把这座浴场复原了出来。</p>
+<p><img lazyload alt="image" data-src="Agent%20Prompt/SutroBaths.gif"></p>
+</blockquote>
+<p>做视频的话，别再弄提示词了，直接放手给 GPT-6.3 Astra。</p>
+<h3 id="ending"><a class="markdownIt-Anchor" href="#ending"></a> Ending 🔚</h3>
+<p>模型越来越强，我觉得 Harness 这块就要做减法。</p>
+<p>提示词也要做减法。</p>
+<p>就目前来说，主要分三部分人：</p>
+<ul>
+<li>有 Token，有创意，就有无限的收入；</li>
+<li>有一些 Token，但缺创意，不知道自己能利用 AI 做什么；</li>
+<li>缺 Token，也缺创意，还没有很好的应用 AI。</li>
+</ul>
+<p>我希望，大家都能做第一部分的人，也只有这样，你才会对未来充满希望，充满渴望，充满期许。</p>
+<hr>
+
+                    
+                </div>
+
+                
+
+                <div class="post-bottom-tags-and-share border-box">
+                    <div>
+                        
+                            <ul class="post-tags-box border-box">
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/Agent-Codex-Antigravity-Deepseek-HarnessGP/">Agent, Codex, Antigravity, Deepseek HarnessGP</a>
+                                    </li>
+                                
+                            </ul>
+                        
+                    </div>
+                    <div>
+                        
+                            <div class="post-share-container border-box">
+    <ul class="share-list-wrap border-box">
+        <li class="qq share-item border-box flex-center tooltip"
+            data-tooltip-content="Share to QQ"
+        >
+            <i class="fa-brands fa-qq"></i>
+        </li>
+        <li class="wechat share-item border-box flex-center tooltip tooltip-img"
+            data-tooltip-content="Share to WeChat"
+            data-tooltip-img-tip="Scan by WeChat"
+            data-tooltip-img-style="background-color: #fff; top: -10px; padding: 0.6rem 0.6rem 0.1rem 0.6rem;"
+        >
+            <i class="fa-brands fa-weixin"></i>
+        </li>
+        <li class="weibo share-item border-box flex-center tooltip"
+            data-tooltip-content="Share to WeiBo"
+        >
+            <i class="fa-brands fa-weibo"></i>
+        </li>
+    </ul>
+</div>
+
+                        
+                    </div>
+                </div>
+
+                
+
+                
+                    <div class="post-nav border-box">
+                        
+                        
+                            <div class="next-post">
+                                <a class="next"
+                                   rel="next"
+                                   href="/2026/11/29/%E5%AD%A6%E7%9F%A5%E8%AF%86%E2%80%94ConcurrentHashMap/"
+                                   title="后端岗位面试八股"
+                                >
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis">后端岗位面试八股</span>
+                                        <span class="post-nav-item">Next posts</span>
+                                    </span>
+                                    <span class="right arrow-icon flex-center">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        
+                    </div>
+                
+
+                
+                    
+
+
+
+
+
+
+                
+            </div>
+        </div>
+
+        
+            <div class="pc-post-toc right-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#gpt-63-astra"><span class="nav-text"> GPT 6.3 Astra</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%8F%AA%E5%86%99%E7%9B%AE%E6%A0%87%E5%88%AB%E6%95%99%E5%AE%83%E6%80%8E%E4%B9%88%E5%81%9A"><span class="nav-text"> 1. 只写目标，别教它怎么做</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE-bug-%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5%E5%A5%97%E8%BF%99%E4%B8%AA%E9%AA%A8%E6%9E%B6%E7%A4%BA%E4%BE%8B"><span class="nav-text"> 修 Bug 可以直接套这个骨架示例</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%B7%91%E5%88%B0%E4%B8%80%E5%8D%8A%E9%9A%8F%E6%97%B6%E6%8F%92%E5%98%B4"><span class="nav-text"> 2. 跑到一半，随时插嘴</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E7%B2%BE%E7%AE%80-agentsmd"><span class="nav-text"> 3. 精简 AGENTS.md</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="nav-text"> 【提示词】</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%8E%9F%E7%94%9F%E6%94%AF%E6%8C%81%E8%A7%86%E8%A7%89%E5%92%8C%E5%90%AC%E8%A7%89%E7%90%86%E8%A7%A3"><span class="nav-text"> 4. 原生支持视觉和听觉理解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E8%AE%BE%E8%AE%A1%E5%92%8C-3d%E6%9B%B4%E6%98%AF%E6%97%A0%E6%95%8C"><span class="nav-text"> 5. 设计和 3D，更是无敌</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ending"><span class="nav-text"> Ending 🔚</span></a></li></ol></li></ol>
+    </div>
+</div>
+
+            </div>
+        
+    </div>
+</div>
+
+
+                
+            </div>
+        </div>
+
+        <div class="page-main-content-bottom border-box">
+            
+<footer class="footer border-box">
+    <div class="copyright-info info-item">
+    &copy;&nbsp;2026
+    
+            &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">Jie Cao</a>
+        
+    </div>
+
+    <div class="theme-info info-item">
+        Powered by&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;&&nbsp;Theme&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+    </div>
+
+    
+        
+        <div class="deploy-info info-item">
+            
+            This site is deployed on <span class="tooltip" data-tooltip-content="GitHub Pages"><img src="/images/brands/github.png"></span>
+            
+        </div>
+    
+
+    
+
+    
+</footer>
+
+        </div>
+    </div>
+
+    <!-- post tools -->
+    
+        <div class="post-tools right-toc">
+            <div class="post-tools-container border-box">
+    <ul class="post-tools-list border-box">
+        <!-- PC encrypt again -->
+        
+
+        <!-- PC TOC show toggle -->
+        
+            <li class="tools-item flex-center toggle-show-toc">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        <!-- PC go comment -->
+        
+
+        <!-- PC full screen -->
+        <li class="tools-item flex-center full-screen">
+            <i class="fa-solid fa-expand"></i>
+        </li>
+    </ul>
+</div>
+
+        </div>
+    
+
+    <!-- side tools -->
+    <div class="side-tools">
+        <div class="side-tools-container border-box ">
+    <ul class="side-tools-list side-tools-show-handle border-box">
+        <li class="tools-item tool-font-adjust-plus flex-center">
+            <i class="fas fa-search-plus"></i>
+        </li>
+
+        <li class="tools-item tool-font-adjust-minus flex-center">
+            <i class="fas fa-search-minus"></i>
+        </li>
+
+        <!-- toggle mode -->
+        
+            <li class="tools-item tool-toggle-theme-mode flex-center">
+                <i class="fas fa-moon"></i>
+            </li>
+        
+
+        <!-- rss -->
+        
+
+        <!-- to bottom -->
+        <li class="tools-item tool-scroll-to-bottom flex-center">
+            <i class="fas fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="exposed-tools-list border-box">
+        
+            <li class="tools-item toggle-show-toc-tablet flex-center">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        
+
+        <li class="tools-item tool-toggle-show flex-center">
+            <i class="fas fa-cog fa-spin"></i>
+        </li>
+
+        <li class="tools-item tool-scroll-to-top flex-center show-arrow">
+            <i class="arrow fas fa-arrow-up"></i>
+            <span class="percent"></span>
+        </li>
+    </ul>
+</div>
+
+    </div>
+
+    <!-- image mask -->
+    <div class="zoom-in-image-mask">
+    <img class="zoom-in-image">
+</div>
+
+
+    <!-- local search -->
+    
+        <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+          <span class="search-input-field-pre">
+            <i class="fas fa-keyboard"></i>
+          </span>
+            <div class="search-input-container">
+                <input autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="off"
+                       placeholder="Search..."
+                       spellcheck="false"
+                       type="search"
+                       class="search-input"
+                >
+            </div>
+            <span class="close-popup-btn">
+                <i class="fas fa-times"></i>
+            </span>
+        </div>
+        <div id="search-result">
+            <div id="no-result">
+                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+    <!-- tablet toc -->
+    
+        <div class="tablet-post-toc-mask">
+            <div class="tablet-post-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#gpt-63-astra"><span class="nav-text"> GPT 6.3 Astra</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%8F%AA%E5%86%99%E7%9B%AE%E6%A0%87%E5%88%AB%E6%95%99%E5%AE%83%E6%80%8E%E4%B9%88%E5%81%9A"><span class="nav-text"> 1. 只写目标，别教它怎么做</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE-bug-%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5%E5%A5%97%E8%BF%99%E4%B8%AA%E9%AA%A8%E6%9E%B6%E7%A4%BA%E4%BE%8B"><span class="nav-text"> 修 Bug 可以直接套这个骨架示例</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%B7%91%E5%88%B0%E4%B8%80%E5%8D%8A%E9%9A%8F%E6%97%B6%E6%8F%92%E5%98%B4"><span class="nav-text"> 2. 跑到一半，随时插嘴</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E7%B2%BE%E7%AE%80-agentsmd"><span class="nav-text"> 3. 精简 AGENTS.md</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="nav-text"> 【提示词】</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%8E%9F%E7%94%9F%E6%94%AF%E6%8C%81%E8%A7%86%E8%A7%89%E5%92%8C%E5%90%AC%E8%A7%89%E7%90%86%E8%A7%A3"><span class="nav-text"> 4. 原生支持视觉和听觉理解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E8%AE%BE%E8%AE%A1%E5%92%8C-3d%E6%9B%B4%E6%98%AF%E6%97%A0%E6%95%8C"><span class="nav-text"> 5. 设计和 3D，更是无敌</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ending"><span class="nav-text"> Ending 🔚</span></a></li></ol></li></ol>
+    </div>
+</div>
+
+            </div>
+        </div>
+    
+</main>
+
+
+
+
+
+<!-- common js -->
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/header-shrink.js"></script>
+
+<script src="/js/back2top.js"></script>
+
+<script src="/js/toggle-theme.js"></script>
+
+<script src="/js/code-block.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script src="/js/libs/anime.min.js"></script>
+
+
+<!-- local search -->
+
+    
+<script src="/js/local-search.js"></script>
+
+
+
+<!-- lazyload -->
+
+    
+<script src="/js/lazyload.js"></script>
+
+
+
+<div class="pjax">
+    <!-- home page -->
+    
+
+    <!-- post page -->
+    
+        <!-- post-helper -->
+        
+<script src="/js/post/post-helper.js"></script>
+
+
+        <!-- toc -->
+        
+            
+<script src="/js/post/toc.js"></script>
+
+        
+
+        <!-- copyright-info -->
+        
+
+        <!-- share -->
+        
+            
+<script src="/js/post/share.js"></script>
+
+        
+    
+
+    <!-- categories page -->
+    
+
+    <!-- links page -->
+    
+
+    <!-- photos page -->
+    
+
+    <!-- tools page -->
+    
+</div>
+
+<!-- mermaid -->
+
+
+<!-- pjax -->
+
+    
+<script src="/js/libs/pjax.min.js"></script>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        window.pjax = new Pjax({
+            selectors: [
+                'head title',
+                '.page-container',
+                '.pjax'
+            ],
+            history: true,
+            debug: false,
+            cacheBust: false,
+            timeout: 0,
+            analytics: false,
+            currentUrlFullReload: false,
+            scrollRestoration: false,
+        });
+
+        document.addEventListener('pjax:send', () => {
+            KEEP.utils.pjaxProgressBarStart()
+        });
+
+        document.addEventListener('pjax:complete', () => {
+            KEEP.utils.pjaxProgressBarEnd()
+            window.pjax.executeScripts(document.querySelectorAll('script[data-pjax], .pjax script'))
+            KEEP.initExecute()
+        });
+    });
+</script>
+
+
+
+
+</body>
+</html>
