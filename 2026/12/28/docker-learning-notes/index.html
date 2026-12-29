@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Hexo Theme Keep">
+    <meta name="description" content="Hexo Theme Keep">
+    <meta name="author" content="Jie Cao">
+    
+    <title>
+        
+            Docker 学习 |
+        
+        Jie Cao
+    </title>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+        <link rel="shortcut icon" href="/images/github.svg">
+    
+    
+<link rel="stylesheet" href="/font/css/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/regular.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/solid.min.css">
+
+    
+<link rel="stylesheet" href="/font/css/brands.min.css">
+
+    
+    <script class="keep-theme-configurations">
+    const KEEP = window.KEEP || {}
+    KEEP.hexo_config = {"hostname":"jiecoa.github.io","root":"/","language":"en","path":"search.json"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#0066cc","title":"Jie Cao","author":"Jie Cao","avatar":"/images/caojie_cartoon.jpg","logo":null,"favicon":"/images/github.svg"},"menu":{"home":"/","archives":"/archives","Publications & Related Work":"/publications-related-work","Me":{"children":[{"about":"/about || fa-solid fa-user-graduate"}]}},"first_screen":{"enable":true,"background_img":"/images/bg.svg","background_img_dark":"/images/bg.svg","description":"人生如戏，学会享受！","hitokoto":true},"social_contact":{"enable":true,"links":{"github":"https://github.com/JieCoa","weixin":null,"qq":null,"weibo":null,"zhihu":null,"twitter":null,"x":null,"email":"13989569616@163.com","google":"https://scholar.google.com/citations?user=-2f5dJoAAAAJ&hl=zh-CN","orcid":"https://orcid.org/0009-0006-3169-9768"}},"scroll":{"progress_bar":false,"percent":false,"hide_header":true},"home":{"announcement":"My first academic paper has been accepted by npj Computational Materials!","category":false,"tag":true,"post_datetime":"updated","post_datetime_format":"YYYY-MM-DD HH:mm:ss"},"post":{"author_badge":{"enable":true,"level_badge":false,"custom_badge":"炼丹师"},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":false,"share":true,"reward":{"enable":false,"img_link":null,"text":null,"icon":null}},"code_block":{"tools":{"enable":true,"style":"default"},"highlight_theme":"default"},"toc":{"enable":true,"number":false,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":false,"site_uv":false,"site_pv":false,"page_pv":false}},"local_search":{"enable":true,"preload":true},"comment":{"enable":false,"use":"valine","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.39"},"waline":{"server_url":null,"reaction":false,"version":"3.3.2"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":false,"provider":"cdnjs"},"pjax":{"enable":true},"footer":{"since":2026,"word_count":false,"site_deploy":{"enable":true,"provider":"github","url":null},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":false,"head":["<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css\">"],"css":[null],"js":[null]},"root":"","source_data":{},"version":"4.2.5"}
+    KEEP.language_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"}
+    KEEP.language_code_block = {"copy":"Copy code","copied":"Copied","fold":"Fold code block","folded":"Folded"}
+    KEEP.language_copy_copyright = {"copy":"Copy copyright info","copied":"Copied","title":"Original post title","author":"Original post author","link":"Original post link"}
+  </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+
+    
+        <span class="pjax-progress-bar"></span>
+        <i class="pjax-progress-icon fas fa-circle-notch fa-spin"></i>
+    
+</div>
+
+
+
+<main class="page-container border-box">
+    <!-- home first screen  -->
+    
+
+    <!-- page content -->
+    <div class="page-main-content border-box">
+        <div class="page-main-content-top">
+            
+<header class="header-wrapper">
+
+    <div class="border-box header-content">
+        <div class="left flex-start border-box">
+            
+            <a class="site-name border-box" href="/">
+               Jie Cao
+            </a>
+        </div>
+
+        <div class="right border-box">
+            <div class="pc border-box">
+                <ul class="menu-list border-box">
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/">
+                                
+                                HOME
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/archives">
+                                
+                                ARCHIVES
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box">
+                            <a class="menu-text-color border-box" href="/publications-related-work">
+                                
+                                PUBLICATIONS &amp; RELATED WORK
+                                
+                            </a>
+                            
+                        </li>
+                    
+                        
+                        <li class="menu-item flex-start border-box has-sub-menu">
+                            <a class="menu-text-color border-box" href="javascript:void(0);">
+                                
+                                ME
+                                
+                                    <i class="menu-text-color collapse-icon fa-solid fa-angle-down"></i>
+                                
+                            </a>
+                            
+                                <ul class="sub-menu-list border-box">
+                                    
+                                        
+                                        <li class="sub-menu-item border-box ">
+                                            <a class="menu-text-color border-box flex-start" href="/about">
+                                                
+                                                    <i class="menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                                
+                                                ABOUT
+                                            </a>
+                                        </li>
+                                    
+                                </ul>
+                            
+                        </li>
+                    
+                    
+                        <li class="menu-item search search-popup-trigger">
+                            <i class="menu-text-color fas search fa-search"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="mobile border-box flex-start">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+                
+                <div class="icon-item menu-bar">
+                    <div class="menu-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-drawer">
+        <ul class="drawer-menu-list border-box">
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/">
+                            
+                            HOME
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/archives">
+                            
+                            ARCHIVES
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box not-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="/publications-related-work">
+                            
+                            PUBLICATIONS &amp; RELATED WORK
+                        </a>
+                        
+                    </label>
+                    
+                </li>
+            
+                
+                <li class="drawer-menu-item border-box has-sub-menu">
+                    <label class="drawer-menu-label border-box">
+                        <a class="drawer-menu-text-color left-side flex-start border-box" href="javascript:void(0);">
+                            
+                            ME
+                        </a>
+                        
+                            <i class="right-side collapse-icon fa-solid fa-angle-left"></i>
+                        
+                    </label>
+                    
+                        <ul class="drawer-sub-menu-list border-box">
+                            
+                                
+                                <li class="sub-menu-item border-box">
+                                    <a class="drawer-menu-text-color border-box flex-start" href="/about">
+                                        
+                                            <span class="sub-menu-icon-wrap border-box flex-center">
+                                                <i class="drawer-menu-text-color sub-menu-icon fa-solid fa-user-graduate"></i>
+                                            </span>
+                                        
+                                        ABOUT
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    
+                </li>
+            
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="page-main-content-middle border-box">
+
+            <div class="main-content border-box">
+                
+
+                    
+<div class="fade-in-down-animation">
+    <div class="post-page-container border-box">
+        <div class="post-content-container border-box">
+            
+
+            <div class="post-content-bottom border-box">
+                
+                    <div class="post-title">
+                        Docker 学习
+                    </div>
+                
+
+                
+                    <div class="post-header border-box">
+                        
+                            <div class="avatar-box border-box">
+                                <img src="/images/caojie_cartoon.jpg">
+                            </div>
+                        
+                        <div class="info-box">
+                            <div class="author border-box">
+                                <span class="name">Jie Cao</span>
+                                
+                                    <span class="author-badge">炼丹师</span>
+                                
+                            </div>
+                            <div class="meta-info border-box">
+                                
+
+<div class="post-meta-info-container border-box post">
+    <div class="post-meta-info border-box">
+        
+
+        
+            <span class="meta-info-item post-create-date">
+                <i class="icon fa-solid fa-calendar-plus"></i>&nbsp;
+                <span class="datetime">2026-12-28 20:38:58</span>
+            </span>
+
+            
+                <span class="meta-info-item post-update-date">
+                    <i class="icon fa-solid fa-file-pen"></i>&nbsp;
+                    <span class="datetime" data-updated="Tue Dec 29 2026 15:44:07 GMT+0800">2026-12-29 15:44:07</span>
+                </span>
+            
+        
+
+        
+
+        
+            <span class="post-tag meta-info-item border-box">
+                <ul class="post-tag-ul">
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Agent-Codex-Antigravity-Deepseek-Harness/">Agent, Codex, Antigravity, Deepseek Harness</a></li>
+                        
+                    
+                </ul>
+            </span>
+        
+
+        
+        
+            <span class="meta-info-item post-wordcount">
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>6.6k Words</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-min2read">
+                <i class="icon fas fa-clock"></i>&nbsp;<span>25 Mins</span>
+            </span>
+        
+        
+    </div>
+
+    
+</div>
+
+                            </div>
+                        </div>
+                    </div>
+                
+
+                <div class="post-content keep-markdown-body ">
+                    
+
+                    
+                         <h1 id="docker-学习"><a class="markdownIt-Anchor" href="#docker-学习"></a> Docker 学习</h1>
+<p>本文档面向刚进入互联网公司实习、在个人电脑上通过 Docker Desktop 配合真实容器化业务场景开展研发的开发者，涵盖 Docker Desktop 安装与关键配置、精选高质量学习资源、7 天学习路线、核心概念、高频命令与工程规范。文档中所有安装要求、界面配置项、授权条款与命令语法均整理自 Docker 官方文档及对应开源项目主页。</p>
+<hr>
+<h2 id="一-在个人电脑上安装与配置-docker-desktop"><a class="markdownIt-Anchor" href="#一-在个人电脑上安装与配置-docker-desktop"></a> 一、在个人电脑上安装与配置 Docker Desktop</h2>
+<p>Docker Desktop 将 Docker Engine、Docker CLI、Docker Compose V2、BuildKit 以及图形化管理界面（Dashboard）打包为一体，适合在个人电脑上本地运行依赖中间件（如 MySQL、Redis）、调试 <code>Dockerfile</code> 与 <code>compose.yaml</code>，并与公司测试环境或线上环境保持一致的容器工作流。</p>
+<h3 id="1-安装步骤与系统要求"><a class="markdownIt-Anchor" href="#1-安装步骤与系统要求"></a> 1. 安装步骤与系统要求</h3>
+<h4 id="macosapple-silicon-与-intel-芯片"><a class="markdownIt-Anchor" href="#macosapple-silicon-与-intel-芯片"></a> macOS（Apple Silicon 与 Intel 芯片）</h4>
+<p>依据 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/install/mac-install/">Docker Desktop for Mac 官方安装文档<i class="fas fa-external-link-alt"></i></a>，macOS 安装流程与关键性能配置如下。</p>
+<ol>
+<li><strong>选择对应芯片架构的安装包</strong>：下载与本机芯片一致的 <code>.dmg</code> 安装文件，Apple Silicon（M1/M2/M3/M4 等 ARM64 架构）与 Intel（x86_64 架构）对应不同安装包。</li>
+<li><strong>完成安装与授权</strong>：打开下载的 <code>.dmg</code> 文件，将 Docker 图标拖入 <code>Applications</code> 目录，首次启动 Docker Desktop 后按提示授予系统辅助权限。</li>
+<li><strong>核对三项核心虚拟化与性能设置</strong>（进入 <code>Settings</code> 查看）：
+<ul>
+<li><strong>Apple Virtualization framework</strong>：macOS 原生轻量虚拟化框架，用于运行 Docker Desktop 底层的 Linux 虚拟机（已替代弃用的 HyperKit）。</li>
+<li><strong>VirtioFS</strong>：构建在 Apple Virtualization framework 之上的高性能文件共享机制，能够显著加快宿主机与容器之间的 Bind Mount 文件读写速度（例如挂载本地项目源码或 <code>node_modules</code> 目录）。</li>
+<li><strong>Use Rosetta for x86/amd64 emulation（仅 Apple Silicon）</strong>：勾选该选项后，Apple Silicon 芯片可以通过 Rosetta 硬件加速转译运行 <code>linux/amd64</code> 架构的容器镜像（开启该选项会自动启用 Apple Virtualization framework），该选项在对接公司 Linux x86_64 业务镜像时非常实用。</li>
+</ul>
+</li>
+</ol>
+<h4 id="windowswsl-2-后端"><a class="markdownIt-Anchor" href="#windowswsl-2-后端"></a> Windows（WSL 2 后端）</h4>
+<p>如果使用 Windows 个人电脑，依据 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/install/windows-install/">Docker Desktop for Windows 官方安装文档<i class="fas fa-external-link-alt"></i></a>，使用 WSL 2 后端需满足以下条件。</p>
+<ol>
+<li><strong>操作系统</strong>：Windows 11 64 位（Enterprise、Pro 或 Education）23H2（build 22631）及以上版本，或 Windows 10 64 位（Enterprise、Pro 或 Education）22H2（build 19045）版本，且 <code>LanmanServer</code> 服务处于启用并自动启动状态；Windows Server 系统不受支持。</li>
+<li><strong>硬件条件</strong>：支持 SLAT 的 64 位处理器、在 BIOS/UEFI 中开启硬件虚拟化，以及至少 8 GB 内存。</li>
+<li><strong>WSL 版本</strong>：开启 Windows WSL 2 功能，且 WSL 版本不低于 <code>2.1.5</code>（若需使用 Enhanced Container Isolation 功能，需升级至 WSL <code>2.6</code> 及以上版本）。</li>
+</ol>
+<h3 id="2-docker-desktop-图形界面dashboard核心功能"><a class="markdownIt-Anchor" href="#2-docker-desktop-图形界面dashboard核心功能"></a> 2. Docker Desktop 图形界面（Dashboard）核心功能</h3>
+<p>依据 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/explore/">Docker Desktop Explore 官方文档<i class="fas fa-external-link-alt"></i></a>，熟悉以下界面入口可以大幅降低初学阶段的排查门槛。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">界面模块</th>
+<th style="text-align:left">核心用途</th>
+<th style="text-align:left">实习日常高频操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Quick Search（左上角搜索框）</td>
+<td style="text-align:left">全局快速跳转</td>
+<td style="text-align:left">按名称直接搜索容器、镜像、数据卷、Compose 应用或设置项</td>
+</tr>
+<tr>
+<td style="text-align:left">Containers</td>
+<td style="text-align:left">管理单容器与 Compose 应用组</td>
+<td style="text-align:left">一键启动、停止、重启、删除容器；点击进入实时 Logs、Inspect（环境变量与网络）、Exec 终端与 CPU/内存占用视图</td>
+</tr>
+<tr>
+<td style="text-align:left">Images</td>
+<td style="text-align:left">管理本地镜像与 Docker Hub</td>
+<td style="text-align:left">查看本地镜像列表与分层元数据，拉取公有/私有仓库镜像，清理闲置或悬空（dangling）镜像释放磁盘空间</td>
+</tr>
+<tr>
+<td style="text-align:left">Volumes</td>
+<td style="text-align:left">管理持久化数据卷</td>
+<td style="text-align:left">查看各数据卷挂载关联的容器，按需创建或删除不再使用的本地数据卷</td>
+</tr>
+<tr>
+<td style="text-align:left">Builds</td>
+<td style="text-align:left">追踪 BuildKit 构建过程</td>
+<td style="text-align:left">查看正在进行与历史镜像构建的分步日志、耗时追踪与失败报错信息</td>
+</tr>
+<tr>
+<td style="text-align:left">Extensions</td>
+<td style="text-align:left">插件市场扩展</td>
+<td style="text-align:left">按需安装官方或第三方插件（如磁盘空间分析、网络抓包、日志浏览或安全扫描工具）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-实习工作必备的关键设置与故障排查"><a class="markdownIt-Anchor" href="#3-实习工作必备的关键设置与故障排查"></a> 3. 实习工作必备的关键设置与故障排查</h3>
+<p>依据 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/settings/">Docker Desktop Settings 文档<i class="fas fa-external-link-alt"></i></a> 与 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/troubleshoot/">Troubleshoot 文档<i class="fas fa-external-link-alt"></i></a>，以下四项配置在公司业务联调中最常遇到。</p>
+<ol>
+<li><strong>资源限额（<code>Settings</code> -&gt; <code>Resources</code>）</strong>：按个人电脑配置合理分配给底层 Linux 虚拟机的 CPU 核数、内存（RAM）、Swap 与虚拟磁盘上限，防止同时运行多个业务容器与数据库时耗尽宿主机内存。</li>
+<li><strong>网络代理配置（<code>Settings</code> -&gt; <code>Resources</code> -&gt; <code>Proxies</code>）</strong>：若公司内网或拉取镜像需要配置 HTTP/HTTPS 代理，必须通过 Docker Desktop 的 <code>Resources</code> -&gt; <code>Proxies</code> 界面配置。根据 Docker 官方文档，在 macOS 环境下直接往 <code>daemon.json</code> 写入守护进程级 <code>proxies</code> 或 <code>hosts</code> 字段通常会被忽略或不受支持。</li>
+<li><strong>私有仓库与镜像加速（<code>Settings</code> -&gt; <code>Docker Engine</code>）</strong>：若公司内部测试环境使用非 HTTPS 私有仓库或内网镜像加速地址，可在 <code>Docker Engine</code> 的 JSON 配置面板中按需添加 <code>&quot;registry-mirrors&quot;</code> 或 <code>&quot;insecure-registries&quot;</code> 字段，点击 <code>Apply &amp; restart</code> 使配置生效。</li>
+<li><strong>本地单节点 Kubernetes 与环境重置</strong>：若所在团队线上使用 Kubernetes，可在 <code>Settings</code> -&gt; <code>Kubernetes</code> 中一键启用本地单节点集群用于学习与测试。若本地容器环境出现异常或磁盘空间占满，可点击侧边栏 <code>Troubleshoot</code> 菜单：选择 <code>Clean / Purge data</code> 会重置磁盘镜像并清除全部本地容器、网络与镜像，同时保留应用设置；选择 <code>Reset to factory defaults</code> 会将全部设置恢复到初始安装状态；需要定位客户端疑难故障时可使用 <code>Gather diagnostics</code> 生成诊断 ID。</li>
+</ol>
+<h3 id="4-个人电脑用于公司工作时的商业授权提示"><a class="markdownIt-Anchor" href="#4-个人电脑用于公司工作时的商业授权提示"></a> 4. 个人电脑用于公司工作时的商业授权提示</h3>
+<p>依据 Docker 官方 <a class="link" target="_blank" rel="noopener" href="https://www.docker.com/pricing/">订阅服务协议与 FAQ<i class="fas fa-external-link-alt"></i></a>，Docker Desktop 对个人非商业使用、教育用途、非商业开源项目以及同时满足“全球员工人数少于 250 人”且“年营收低于 1000 万美元”的小型企业免费。商业授权门槛以所属商业组织的整体规模（包含母公司、子公司与外包人员）以及使用用途判定，当商业组织达到或超过“250 名员工”或“1000 万美元年营收”任一标准时，即使在个人电脑上使用 Docker Desktop 开展该公司的商业研发工作，按官方协议也需要具备对应的付费个人或企业订阅（Pro、Team 或 Business，最新价格见 <a class="link" target="_blank" rel="noopener" href="https://www.docker.com/pricing/">Docker 官方定价页<i class="fas fa-external-link-alt"></i></a>）。建议向导师或公司 IT 部门确认公司是否已采购 Docker 企业账号、是否可分配席位或支持个人订阅报销。</p>
+<hr>
+<h2 id="二-高质量-docker-学习教程精选"><a class="markdownIt-Anchor" href="#二-高质量-docker-学习教程精选"></a> 二、高质量 Docker 学习教程精选</h2>
+<p>以下教程按照“建立概念、系统实战、在线沙盒、工程参考”四个阶段筛选，均为长期维护且社区认可度较高的免费或权威资料。</p>
+<h3 id="阶段-1快速建立认知约-05-天"><a class="markdownIt-Anchor" href="#阶段-1快速建立认知约-05-天"></a> 阶段 1：快速建立认知（约 0.5 天）</h3>
+<ol>
+<li><strong>阮一峰《Docker 入门教程》与《Docker 微服务教程》</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="http://www.ruanyifeng.com/blog/2018/02/docker-tutorial.html">Docker 入门教程<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="http://www.ruanyifeng.com/blog/2018/02/docker-wordpress-tutorial.html">Docker 微服务教程<i class="fas fa-external-link-alt"></i></a></li>
+<li>语言：中文</li>
+<li>特点：两篇经典短文，清晰讲透 Linux 容器的背景、Image 与 Container 的关系、基础 <code>Dockerfile</code> 写法以及多容器协同部署思路，适合零基础者在 1 到 2 小时内快速建立整体认知。</li>
+</ul>
+</li>
+<li><strong>Docker 官方 Get Started 指南、Learn 路径与 Workshop</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/get-started/">Get Started<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/learn/">Docker Learn<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/get-started/workshop/">Hands-on Workshop<i class="fas fa-external-link-alt"></i></a></li>
+<li>语言：英文</li>
+<li>特点：官方最新入门路径，直接基于 Docker Desktop 演示容器化真实应用的完整流程，涵盖安装配置、镜像构建、数据持久化、多容器通信与 Compose 入门，命令与当前版本保持同步。</li>
+</ul>
+</li>
+<li><strong>Docker Desktop 官方使用手册（Explore / Settings / Troubleshoot）</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/explore/">Explore Dashboard<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/settings/">Settings 配置指南<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/troubleshoot/">Troubleshoot 排障指南<i class="fas fa-external-link-alt"></i></a></li>
+<li>语言：英文</li>
+<li>特点：官方逐项介绍 Docker Desktop 图形界面各模块、虚拟机资源调优、代理与私有仓库配置及磁盘清理方法，遇到本机客户端问题时可直接对照查阅。</li>
+</ul>
+</li>
+</ol>
+<h3 id="阶段-2系统动手实践3-至-7-天"><a class="markdownIt-Anchor" href="#阶段-2系统动手实践3-至-7-天"></a> 阶段 2：系统动手实践（3 至 7 天）</h3>
+<ol>
+<li><strong>《Docker 从入门到实践》（yeasy 开源项目）</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://github.com/yeasy/docker_practice">GitHub 仓库<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://yeasy.gitbook.io/docker_practice">GitBook 在线版<i class="fas fa-external-link-alt"></i></a></li>
+<li>语言：中文</li>
+<li>特点：中文社区最具代表性的开源 Docker 书籍，内容覆盖基础操作、<code>Dockerfile</code> 定制、数据管理、网络配置、Compose 编排、底层实现原理、安全与 CI/CD 案例，适合作为实习期间长期查阅的中文手册。</li>
+</ul>
+</li>
+<li><strong>赫尔辛基大学《DevOps with Docker》公开课</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://courses.mooc.fi/org/uh-cs/courses/devops-with-docker">MOOC 课程平台<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://devopswithdocker.com/">课程资料站<i class="fas fa-external-link-alt"></i></a></li>
+<li>语言：英文</li>
+<li>特点：免费高质量大学课程，以实战作业为核心驱动，从基础容器命令逐步推进到 <code>Docker Compose</code>、反向代理配置、数据库接入、镜像体积优化与生产安全实践，非常贴近互联网公司的工程要求。</li>
+</ul>
+</li>
+<li><strong>Docker Curriculum</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://docker-curriculum.com/">docker-curriculum.com<i class="fas fa-external-link-alt"></i></a></li>
+<li>语言：英文</li>
+<li>特点：项目驱动的分步教程，从运行第一个容器开始，逐步完成自定义 Web 应用打包、与中间件互联以及云端部署流程。</li>
+</ul>
+</li>
+<li><strong>TechWorld with Nana《Docker Tutorial for Beginners》视频课程</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=3c-iBunzkks">YouTube 3 小时完整课程<i class="fas fa-external-link-alt"></i></a></li>
+<li>语言：英文</li>
+<li>特点：DevOps 讲师 Nana Janashia 制作的免费完整视频教程，图解清晰，覆盖核心原理、高频命令、<code>Dockerfile</code>、<code>Docker Compose</code>、数据卷与私有镜像仓库推送流程，适合习惯看视频快速入门的学习者。</li>
+</ul>
+</li>
+</ol>
+<h3 id="阶段-3可选浏览器在线实验平台补充练习"><a class="markdownIt-Anchor" href="#阶段-3可选浏览器在线实验平台补充练习"></a> 阶段 3：可选浏览器在线实验平台（补充练习）</h3>
+<p>除在本机 Docker Desktop 中直接操作外，若需要测试多节点集群或避免影响本地工作环境，也可以使用以下浏览器在线沙盒。</p>
+<ol>
+<li><strong>Play with Docker（PWD）</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://labs.play-with-docker.com/">labs.play-with-docker.com<i class="fas fa-external-link-alt"></i></a></li>
+<li>特点：Docker 官方推出的免费浏览器沙盒，打开网页即可获得带 Docker 环境的 Alpine Linux 终端，适合快速演练 CLI 命令与多节点实验。</li>
+</ul>
+</li>
+<li><strong>iximiuz Labs</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://labs.iximiuz.com/">labs.iximiuz.com<i class="fas fa-external-link-alt"></i></a></li>
+<li>特点：由容器技术作者 Ivan Velichko 维护的交互式实验平台，底层提供真实轻量 Linux 虚拟机与完整 root 终端，将深度技术图解与在线实验环境结合，适合进阶排查网络与镜像分层原理。</li>
+</ul>
+</li>
+<li><strong>Killercoda</strong>
+<ul>
+<li>链接：<a class="link" target="_blank" rel="noopener" href="https://killercoda.com/">killercoda.com<i class="fas fa-external-link-alt"></i></a></li>
+<li>特点：场景化交互实验平台，提供预配置好的 Docker 与 Kubernetes 浏览器环境，适合做步骤校验式练习与后续衔接学习 Kubernetes。</li>
+</ul>
+</li>
+</ol>
+<h3 id="阶段-4工程规范与长期速查手册"><a class="markdownIt-Anchor" href="#阶段-4工程规范与长期速查手册"></a> 阶段 4：工程规范与长期速查手册</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">文档名称</th>
+<th style="text-align:left">用途</th>
+<th style="text-align:left">官方链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Docker Desktop 官方安装指南</td>
+<td style="text-align:left">查阅 macOS（Apple Silicon/Intel）与 Windows（WSL 2）安装与升级细节</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/install/mac-install/">Mac 安装<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/desktop/install/windows-install/">Windows 安装<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Docker CLI Reference</td>
+<td style="text-align:left">查询任意 <code>docker</code> 命令的完整参数与选项</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/">docs.docker.com/reference/cli/docker/<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Dockerfile Reference</td>
+<td style="text-align:left">查询 <code>FROM</code>、<code>RUN</code>、<code>COPY</code>、<code>ENTRYPOINT</code>、<code>CMD</code> 等指令语义</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/reference/dockerfile/">docs.docker.com/reference/dockerfile/<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Building Best Practices</td>
+<td style="text-align:left">学习构建缓存、多阶段构建、非 root 用户等生产规范</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/build/building-best-practices/">docs.docker.com/build/building-best-practices/<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Docker Compose 文档与规范</td>
+<td style="text-align:left">学习多容器编排配置与 <code>compose.yaml</code> 字段定义</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/compose/">Compose 概览<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/reference/compose-file/">文件规范<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Storage 与 Network 文档</td>
+<td style="text-align:left">深入理解 Volume、Bind Mount 与容器网络驱动</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/engine/storage/">存储文档<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/engine/network/">网络文档<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Docker Roadmap</td>
+<td style="text-align:left">可视化查漏补缺完整知识图谱</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://roadmap.sh/docker">roadmap.sh/docker<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+<tr>
+<td style="text-align:left">Bret Fisher《Docker Mastery》</td>
+<td style="text-align:left">可选付费进阶课程，覆盖生产流水线、Swarm 与 Kubernetes</td>
+<td style="text-align:left"><a class="link" target="_blank" rel="noopener" href="https://www.udemy.com/course/docker-mastery/">Udemy 课程页<i class="fas fa-external-link-alt"></i></a> / <a class="link" target="_blank" rel="noopener" href="https://www.bretfisher.com/courses">作者课程主页<i class="fas fa-external-link-alt"></i></a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="三-真实业务场景-7-天速成学习路线"><a class="markdownIt-Anchor" href="#三-真实业务场景-7-天速成学习路线"></a> 三、真实业务场景 7 天速成学习路线</h2>
+<p>结合互联网公司实习生最常遇到的研发与运维需求，建议按以下顺序在 7 天内完成闭环训练。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">天数</th>
+<th style="text-align:left">学习目标</th>
+<th style="text-align:left">动手任务与参考资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">第 1 天</td>
+<td style="text-align:left">安装 Docker Desktop 并建立心智模型</td>
+<td style="text-align:left">通读阮一峰《Docker 入门教程》，按官方文档在个人电脑完成 Docker Desktop 安装与基础资源/VirtioFS/Rosetta 配置；运行 <code>nginx</code> 官方镜像，并在 Dashboard 的 Containers 与 Images 面板观察容器与镜像状态</td>
+</tr>
+<tr>
+<td style="text-align:left">第 2 天</td>
+<td style="text-align:left">掌握日常排障命令与 Dashboard 联动</td>
+<td style="text-align:left">重点练习 <code>docker ps</code>、<code>docker logs</code>、<code>docker exec</code>、<code>docker inspect</code>、<code>docker stats</code>，同时对照 Docker Desktop 的 Containers 详情页查看实时日志、环境变量、端口映射与内嵌 Exec 终端</td>
+</tr>
+<tr>
+<td style="text-align:left">第 3 天</td>
+<td style="text-align:left">理解存储与网络机制</td>
+<td style="text-align:left">阅读 Docker 官方 Storage 与 Network 文档，实践通过 <code>Volume</code> 持久化数据库数据（在 Docker Desktop 的 Volumes 面板核对绑定关系）、通过 <code>Bind Mount</code> 挂载本机配置文件、在自定义 bridge 网络中实现容器互访</td>
+</tr>
+<tr>
+<td style="text-align:left">第 4 天</td>
+<td style="text-align:left">读懂并编写 <code>Dockerfile</code></td>
+<td style="text-align:left">阅读《Docker 从入门到实践》Dockerfile 章节与官方 Building Best Practices，将自己熟悉语言（Java / Go / Python / Node.js）的小项目打包成镜像</td>
+</tr>
+<tr>
+<td style="text-align:left">第 5 天</td>
+<td style="text-align:left">掌握多阶段构建与构建过程分析</td>
+<td style="text-align:left">练习多阶段构建（Multi-stage builds）与 <code>.dockerignore</code> 配置，通过 Docker Desktop 的 Builds 面板查看每一步的缓存命中与耗时追踪，对比优化前后的镜像体积</td>
+</tr>
+<tr>
+<td style="text-align:left">第 6 天</td>
+<td style="text-align:left">上手 <code>Docker Compose</code> 多服务编排</td>
+<td style="text-align:left">编写 <code>compose.yaml</code>，使用 Docker Desktop 内置的 <code>docker compose up -d</code> 一键拉起“业务应用 + 数据库 + 缓存”，在 Containers 面板按 Compose 应用分组启停服务并配置 <code>.env</code> 与 <code>healthcheck</code></td>
+</tr>
+<tr>
+<td style="text-align:left">第 7 天</td>
+<td style="text-align:left">对照公司真实项目代码复盘</td>
+<td style="text-align:left">打开实习项目的 <code>Dockerfile</code>、<code>compose.yaml</code> 和 CI/CD 构建脚本，结合个人电脑上的 Docker Desktop 配置（代理、私有仓库与跨架构选项），逐行核对构建入口、环境变量注入与线上日志查看方式</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="四-核心概念与完整工作流"><a class="markdownIt-Anchor" href="#四-核心概念与完整工作流"></a> 四、核心概念与完整工作流</h2>
+<p>在互联网公司的业务部署中，代码从开发到上线运行通常经历“编写 Dockerfile、构建镜像、推送至仓库、在目标环境拉取并启动容器”四个环节。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    A[&quot;业务源码 + Dockerfile&quot;] --&gt;|&quot;docker build&quot;| B[&quot;Image (只读镜像)&quot;]</span><br><span class="line">    B --&gt;|&quot;docker push&quot;| C[&quot;Registry (镜像仓库)&quot;]</span><br><span class="line">    C --&gt;|&quot;docker pull&quot;| D[&quot;目标主机 / 集群&quot;]</span><br><span class="line">    D --&gt;|&quot;docker run / docker compose up&quot;| E[&quot;Container (运行中的容器)&quot;]</span><br><span class="line">    F[&quot;Volume / Bind Mount&quot;] -.-&gt;|&quot;数据持久化与配置挂载&quot;| E</span><br><span class="line">    G[&quot;Docker Network&quot;] -.-&gt;|&quot;容器间通信与端口暴露&quot;| E</span><br></pre></td></tr></table></figure>
+<p>以下核心术语在团队日常沟通与故障排查中出现频率最高，准确区分各术语的边界有助于避免误操作。</p>
+<ol>
+<li><strong>Image（镜像）</strong>：只读模板，封装了应用程序代码、运行环境、依赖库以及默认启动配置（来源：Docker 官方 Get Started 文档）。同一个镜像可以启动多个互不干扰的容器实例。</li>
+<li><strong>Container（容器）</strong>：镜像的可运行实例。容器启动时会在镜像只读层顶部创建一个可写层；当容器被删除时，可写层中的临时文件会随之丢失，因此业务数据和需要长期留存的日志必须通过挂载机制存放在容器外部。</li>
+<li><strong>Dockerfile</strong>：包含一组构建指令的文本文件，用于自动化、可重复地生成镜像。</li>
+<li><strong>Registry（镜像仓库）</strong>：集中存放与分发镜像的服务。公开镜像通常托管在 Docker Hub，互联网公司内部一般会搭建私有镜像仓库存放业务镜像。</li>
+<li><strong>Volume 与 Bind Mount（数据挂载）</strong>：依据 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/engine/storage/">Docker 官方存储文档<i class="fas fa-external-link-alt"></i></a>，<code>Volume</code> 由 Docker 引擎统一管理存储位置，适合数据库文件等需要持久化的数据；<code>Bind Mount</code> 直接将宿主机指定目录或文件映射到容器内部，适合本机开发调试时实时挂载源码或读取宿主机配置文件。此外还有仅存储在宿主机内存中的 <code>tmpfs mount</code>。</li>
+<li><strong>Network（容器网络）</strong>：依据 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/engine/network/">Docker 官方网络文档<i class="fas fa-external-link-alt"></i></a>，常见网络驱动包括 <code>bridge</code>（默认单机桥接）、<code>host</code>（直接使用宿主机网络栈）、<code>overlay</code>（跨主机通信）、<code>macvlan</code> 与 <code>none</code>。连接到同一个用户自定义 <code>bridge</code> 网络的容器可以直接通过容器名称或 Compose 服务名称互相访问。</li>
+<li><strong>Docker Compose（V2）</strong>：使用单个 YAML 文件（推荐命名为 <code>compose.yaml</code>）声明并统一管理多个关联容器。需要特别留意版本变化：旧版 Python 实现的独立命令 <code>docker-compose</code>（带连字符）属于 Compose V1；新版 Go 实现的 Compose V2 已集成至 Docker CLI 插件中，统一使用带空格的 <code>docker compose</code> 命令，且 <code>compose.yaml</code> 顶层的 <code>version</code> 字段在 Compose V2 中已被忽略（来源：Docker 官方 Compose 迁移文档）。</li>
+</ol>
+<hr>
+<h2 id="五-真实业务高频命令速查表"><a class="markdownIt-Anchor" href="#五-真实业务高频命令速查表"></a> 五、真实业务高频命令速查表</h2>
+<p>以下命令语法与常用参数均整理自 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/">Docker 官方 CLI 文档<i class="fas fa-external-link-alt"></i></a> 与 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/compose/">Docker Compose 文档<i class="fas fa-external-link-alt"></i></a>。安装 Docker Desktop 后，系统终端会自动集成 <code>docker</code> 与 <code>docker compose</code>（V2）命令，同时容器日志查看、进入终端、镜像清理与构建历史追踪等高频操作也可以在 Docker Desktop 的 Dashboard 中直接点击完成。在公司测试环境或线上环境操作前，请先核实当前终端所连主机与操作权限，避免对运行中的业务容器执行停止或删除操作。</p>
+<h3 id="1-容器状态与日志排查实习日常最高频"><a class="markdownIt-Anchor" href="#1-容器状态与日志排查实习日常最高频"></a> 1. 容器状态与日志排查（实习日常最高频）</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看正在运行的容器（加 -a 参数可同时查看已停止或异常退出的容器）</span></span><br><span class="line">docker ps -a</span><br><span class="line"></span><br><span class="line"><span class="comment"># 实时追踪容器标准输出日志，仅显示最近 100 行，并附带时间戳</span></span><br><span class="line">docker logs -f -t --<span class="built_in">tail</span> 100 &lt;容器名或容器ID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看容器底层配置、挂载路径、环境变量、网络 IP 与退出状态码（JSON 格式）</span></span><br><span class="line">docker inspect --<span class="built_in">type</span>=container &lt;容器名或容器ID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前运行容器的 CPU、内存、网络 I/O 与磁盘 I/O 占用（--no-stream 仅输出单次快照）</span></span><br><span class="line">docker stats --no-stream</span><br></pre></td></tr></table></figure>
+<h3 id="2-进入运行中的容器进行排查"><a class="markdownIt-Anchor" href="#2-进入运行中的容器进行排查"></a> 2. 进入运行中的容器进行排查</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动交互式 bash 终端进入容器内部（-i 保持标准输入打开，-t 分配伪终端）</span></span><br><span class="line">docker <span class="built_in">exec</span> -it &lt;容器名或容器ID&gt; /bin/bash</span><br><span class="line"></span><br><span class="line"><span class="comment"># 若容器基于 alpine 等精简镜像构建且未安装 bash，可改用 sh</span></span><br><span class="line">docker <span class="built_in">exec</span> -it &lt;容器名或容器ID&gt; /bin/sh</span><br></pre></td></tr></table></figure>
+<h3 id="3-镜像构建与容器基础生命周期"><a class="markdownIt-Anchor" href="#3-镜像构建与容器基础生命周期"></a> 3. 镜像构建与容器基础生命周期</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 拉取指定版本镜像</span></span><br><span class="line">docker pull &lt;镜像名&gt;:&lt;标签&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 根据当前目录的 Dockerfile 构建镜像并打上名称与版本标签</span></span><br><span class="line">docker build -t &lt;镜像名&gt;:&lt;标签&gt; .</span><br><span class="line"></span><br><span class="line"><span class="comment"># 后台启动容器，映射宿主机端口到容器端口（-d 后台运行，-p 宿主机端口:容器端口）</span></span><br><span class="line">docker run -d --name &lt;容器名&gt; -p 8080:80 &lt;镜像名&gt;:&lt;标签&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 停止并移除指定容器</span></span><br><span class="line">docker stop &lt;容器名或容器ID&gt;</span><br><span class="line">docker <span class="built_in">rm</span> &lt;容器名或容器ID&gt;</span><br></pre></td></tr></table></figure>
+<h3 id="4-网络与数据卷排查"><a class="markdownIt-Anchor" href="#4-网络与数据卷排查"></a> 4. 网络与数据卷排查</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 列出并检查容器网络详情（排查容器间无法连通时常用）</span></span><br><span class="line">docker network <span class="built_in">ls</span></span><br><span class="line">docker network inspect &lt;网络名&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 列出并检查数据卷详情（排查数据持久化位置时常用）</span></span><br><span class="line">docker volume <span class="built_in">ls</span></span><br><span class="line">docker volume inspect &lt;数据卷名&gt;</span><br></pre></td></tr></table></figure>
+<h3 id="5-docker-compose-多服务常用操作"><a class="markdownIt-Anchor" href="#5-docker-compose-多服务常用操作"></a> 5. Docker Compose 多服务常用操作</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 读取当前目录 compose.yaml，重新构建镜像并在后台启动全部服务</span></span><br><span class="line">docker compose up -d --build</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前 Compose 项目管理的容器状态</span></span><br><span class="line">docker compose ps</span><br><span class="line"></span><br><span class="line"><span class="comment"># 实时查看指定服务的日志</span></span><br><span class="line">docker compose logs -f &lt;服务名&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在指定 Compose 服务容器内执行命令</span></span><br><span class="line">docker compose <span class="built_in">exec</span> &lt;服务名&gt; /bin/sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 停止并移除当前 Compose 项目创建的容器与网络（注意：附加 -v 参数会一并删除命名数据卷，执行前务必确认）</span></span><br><span class="line">docker compose down</span><br></pre></td></tr></table></figure>
+<hr>
+<h2 id="六-读懂生产级-dockerfile-的-7-条官方最佳实践"><a class="markdownIt-Anchor" href="#六-读懂生产级-dockerfile-的-7-条官方最佳实践"></a> 六、读懂生产级 Dockerfile 的 7 条官方最佳实践</h2>
+<p>实习期间阅读或修改公司项目的 <code>Dockerfile</code> 时，可以对照 <a class="link" target="_blank" rel="noopener" href="https://docs.docker.com/build/building-best-practices/">Docker 官方镜像构建最佳实践<i class="fas fa-external-link-alt"></i></a> 检查以下 7 项要点。</p>
+<ol>
+<li><strong>按变更频率排列指令以复用构建缓存</strong>：变动最少的基础环境与系统依赖放在靠前位置，变动最频繁的业务源码放在靠后位置，避免修改一行业务代码导致所有依赖重新下载安装。</li>
+<li><strong>精确编写 <code>COPY</code> 指令</strong>：优先单独复制依赖声明文件（例如 <code>package.json</code>、<code>go.mod</code>、<code>pom.xml</code>、<code>requirements.txt</code>）并完成依赖安装，之后再复制完整源码目录，减少无关文件改动引起的缓存失效。</li>
+<li><strong>采用多阶段构建（Multi-stage builds）</strong>：在同一个 <code>Dockerfile</code> 中使用多个 <code>FROM</code> 语句，并用 <code>AS &lt;stage-name&gt;</code> 命名阶段；编译阶段负责下载编译器与构建产物，最终运行阶段仅通过 <code>COPY --from=&lt;stage-name&gt;</code> 复制编译后的可执行文件或静态资源，显著减小镜像体积并缩小安全攻击面。</li>
+<li><strong>选择官方精简基础镜像并固定版本号</strong>：优先选用官方维护的精简变体（例如 <code>slim</code> 或 <code>alpine</code> 标签），并在生产配置中锁定具体版本号，避免使用含义随时间变化的 <code>latest</code> 标签。</li>
+<li><strong>合并相关 <code>RUN</code> 指令并清理缓存</strong>：将包索引更新、依赖安装与缓存清理合并到同一条 <code>RUN</code> 指令中，防止中间层残留无用安装包导致镜像膨胀。</li>
+<li><strong>配置 <code>.dockerignore</code> 文件</strong>：在构建上下文中排除 <code>.git</code>、本地依赖目录（如 <code>node_modules</code>）、本地日志以及含密钥的环境文件，既能加快构建传输速度，也能防止敏感信息被打入镜像。</li>
+<li><strong>使用非 <code>root</code> 用户运行进程</strong>：容器默认以 <code>root</code> 身份启动，生产镜像应创建普通权限用户并通过 <code>USER</code> 指令切换运行身份，降低容器被攻破后的提权风险。</li>
+</ol>
+<p>以下以通用多阶段构建结构为例，展示上述规范在真实项目中的常见组织方式（具体基础镜像与编译命令需按团队使用的语言栈调整）。</p>
+<figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 第一阶段：构建环境（命名阶段便于后续精确引用）</span></span><br><span class="line"><span class="keyword">FROM</span> &lt;官方构建基础镜像&gt;:&lt;固定版本号&gt; AS builder</span><br><span class="line"><span class="keyword">WORKDIR</span><span class="language-bash"> /app</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 先单独复制依赖清单文件以充分利用构建缓存</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> &lt;依赖清单文件&gt; ./</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> &lt;安装依赖命令&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 再复制业务源码并编译产出最终制品</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> . .</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> &lt;编译构建命令&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 第二阶段：精简运行环境（不携带编译器与源码）</span></span><br><span class="line"><span class="keyword">FROM</span> &lt;官方精简运行镜像&gt;:&lt;固定版本号&gt;</span><br><span class="line"><span class="keyword">WORKDIR</span><span class="language-bash"> /app</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建并切换至非 root 用户运行服务</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> addgroup -S appgroup &amp;&amp; adduser -S appuser -G appgroup</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> --from=builder /app/&lt;编译产物路径&gt; ./&lt;运行目标路径&gt;</span></span><br><span class="line"><span class="keyword">USER</span> appuser</span><br><span class="line"></span><br><span class="line"><span class="keyword">EXPOSE</span> <span class="number">8080</span></span><br><span class="line"><span class="keyword">ENTRYPOINT</span><span class="language-bash"> [<span class="string">&quot;./&lt;启动入口&gt;&quot;</span>]</span></span><br></pre></td></tr></table></figure>
+<hr>
+<h2 id="七-入职第一周快速摸清公司容器架构的核对清单"><a class="markdownIt-Anchor" href="#七-入职第一周快速摸清公司容器架构的核对清单"></a> 七、入职第一周快速摸清公司容器架构的核对清单</h2>
+<p>刚接手实习项目时，建议优先确认以下 6 个工程事实，这比孤立背诵所有命令更能快速提升工作效率。</p>
+<ol>
+<li><strong>个人电脑接入与 Docker Desktop 合规设置</strong>：确认公司对个人电脑接入内网研发环境的安全规定、网络代理地址，以及公司是否提供 Docker Desktop 商业订阅席位或报销流程；若需代理，在 Docker Desktop 的 <code>Settings</code> -&gt; <code>Resources</code> -&gt; <code>Proxies</code> 中完成配置。</li>
+<li><strong>私有镜像仓库与加速配置</strong>：确认公司内部私有镜像仓库地址、登录鉴权方式（<code>docker login</code>），以及是否需要在 Docker Desktop 的 <code>Settings</code> -&gt; <code>Docker Engine</code> 中配置内网镜像加速地址或私有仓库白名单。</li>
+<li><strong>代码库中的容器相关文件</strong>：找到所负责服务的 <code>Dockerfile</code>、<code>.dockerignore</code> 与 <code>compose.yaml</code>，确认构建入口命令、监听端口与健康检查接口。</li>
+<li><strong>配置与密钥管理方式</strong>：确认数据库连接串、第三方密钥等敏感信息是通过环境变量、挂载配置文件还是统一配置中心注入，严禁将密钥硬编码进 <code>Dockerfile</code> 或业务镜像。</li>
+<li><strong>测试与生产部署形态</strong>：确认服务在测试环境和线上环境是由单机 <code>Docker Compose</code> 运行，还是由 Kubernetes 集群统一调度；若线上运行在 Kubernetes 上，容器日志通常需要通过统一日志平台或 <code>kubectl logs</code> 查看。</li>
+<li><strong>CPU 架构兼容性</strong>：如果个人工作电脑采用 Apple Silicon（ARM64 架构），而公司业务镜像或线上服务器采用 Linux x86_64（AMD64 架构），需在 Docker Desktop 设置中开启 <code>Use Rosetta for x86/amd64 emulation</code> 以流畅运行本地 AMD64 容器，并确认发布给测试环境的镜像是由 CI/CD 流水线统一构建，还是需要在本地构建时显式指定目标平台参数。</li>
+</ol>
+<hr>
+<h2 id="八-参考来源"><a class="markdownIt-Anchor" href="#八-参考来源"></a> 八、参考来源</h2>
+<ul>
+<li>Docker 官方入门文档与学习路径：<code>https://docs.docker.com/get-started/</code> / <code>https://docs.docker.com/learn/</code></li>
+<li>Docker 官方动手工作坊：<code>https://docs.docker.com/get-started/workshop/</code></li>
+<li>Docker Desktop 官方安装指南（Mac / Windows）：<code>https://docs.docker.com/desktop/install/mac-install/</code> / <code>https://docs.docker.com/desktop/install/windows-install/</code></li>
+<li>Docker Desktop 官方界面探索、设置与排障文档：<code>https://docs.docker.com/desktop/explore/</code> / <code>https://docs.docker.com/desktop/settings/</code> / <code>https://docs.docker.com/desktop/troubleshoot/</code></li>
+<li>Docker 官方 CLI 参考手册：<code>https://docs.docker.com/reference/cli/docker/</code></li>
+<li>Docker 官方 Dockerfile 参考手册：<code>https://docs.docker.com/reference/dockerfile/</code></li>
+<li>Docker 官方镜像构建最佳实践：<code>https://docs.docker.com/build/building-best-practices/</code></li>
+<li>Docker 官方 Compose 文档：<code>https://docs.docker.com/compose/</code></li>
+<li>Docker 官方 Compose 文件规范：<code>https://docs.docker.com/reference/compose-file/</code></li>
+<li>Docker 官方存储文档：<code>https://docs.docker.com/engine/storage/</code></li>
+<li>Docker 官方网络文档：<code>https://docs.docker.com/engine/network/</code></li>
+<li>Docker 官方定价与订阅说明：<code>https://www.docker.com/pricing/</code></li>
+<li>《Docker 从入门到实践》（yeasy）：<code>https://github.com/yeasy/docker_practice</code> / <code>https://yeasy.gitbook.io/docker_practice</code></li>
+<li>阮一峰《Docker 入门教程》与《Docker 微服务教程》：<code>http://www.ruanyifeng.com/blog/2018/02/docker-tutorial.html</code> / <code>http://www.ruanyifeng.com/blog/2018/02/docker-wordpress-tutorial.html</code></li>
+<li>赫尔辛基大学《DevOps with Docker》：<code>https://courses.mooc.fi/org/uh-cs/courses/devops-with-docker</code> / <code>https://devopswithdocker.com/</code></li>
+<li>Docker Curriculum：<code>https://docker-curriculum.com/</code></li>
+<li>TechWorld with Nana Docker 完整视频教程：<code>https://www.youtube.com/watch?v=3c-iBunzkks</code></li>
+<li>Bret Fisher 课程主页：<code>https://www.udemy.com/course/docker-mastery/</code> / <code>https://www.bretfisher.com/courses</code></li>
+<li>Play with Docker 在线实验环境：<code>https://labs.play-with-docker.com/</code></li>
+<li>iximiuz Labs 在线实验平台：<code>https://labs.iximiuz.com/</code></li>
+<li>Killercoda 交互实验平台：<code>https://killercoda.com/</code></li>
+<li><a class="link" target="_blank" rel="noopener" href="http://roadmap.sh">roadmap.sh<i class="fas fa-external-link-alt"></i></a> Docker 技能路线图：<code>https://roadmap.sh/docker</code></li>
+</ul>
+
+                    
+                </div>
+
+                
+
+                <div class="post-bottom-tags-and-share border-box">
+                    <div>
+                        
+                            <ul class="post-tags-box border-box">
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/Agent-Codex-Antigravity-Deepseek-Harness/">Agent, Codex, Antigravity, Deepseek Harness</a>
+                                    </li>
+                                
+                            </ul>
+                        
+                    </div>
+                    <div>
+                        
+                            <div class="post-share-container border-box">
+    <ul class="share-list-wrap border-box">
+        <li class="qq share-item border-box flex-center tooltip"
+            data-tooltip-content="Share to QQ"
+        >
+            <i class="fa-brands fa-qq"></i>
+        </li>
+        <li class="wechat share-item border-box flex-center tooltip tooltip-img"
+            data-tooltip-content="Share to WeChat"
+            data-tooltip-img-tip="Scan by WeChat"
+            data-tooltip-img-style="background-color: #fff; top: -10px; padding: 0.6rem 0.6rem 0.1rem 0.6rem;"
+        >
+            <i class="fa-brands fa-weixin"></i>
+        </li>
+        <li class="weibo share-item border-box flex-center tooltip"
+            data-tooltip-content="Share to WeiBo"
+        >
+            <i class="fa-brands fa-weibo"></i>
+        </li>
+    </ul>
+</div>
+
+                        
+                    </div>
+                </div>
+
+                
+
+                
+                    <div class="post-nav border-box">
+                        
+                            <div class="prev-post">
+                                <a class="prev"
+                                   rel="prev"
+                                   href="/2026/12/28/Agent%20Prompt/"
+                                   title="Agent Prompt (持续更新中🚀)"
+                                >
+                                    <span class="left arrow-icon flex-center">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </span>
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis">Agent Prompt (持续更新中🚀)</span>
+                                        <span class="post-nav-item">Prev posts</span>
+                                    </span>
+                                </a>
+                            </div>
+                        
+                        
+                            <div class="next-post">
+                                <a class="next"
+                                   rel="next"
+                                   href="/2026/11/29/%E5%AD%A6%E7%9F%A5%E8%AF%86%E2%80%94ConcurrentHashMap/"
+                                   title="后端岗位面试八股"
+                                >
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis">后端岗位面试八股</span>
+                                        <span class="post-nav-item">Next posts</span>
+                                    </span>
+                                    <span class="right arrow-icon flex-center">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        
+                    </div>
+                
+
+                
+                    
+
+
+
+
+
+
+                
+            </div>
+        </div>
+
+        
+            <div class="pc-post-toc right-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#docker-%E5%AD%A6%E4%B9%A0"><span class="nav-text"> Docker 学习</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80-%E5%9C%A8%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E4%B8%8A%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE-docker-desktop"><span class="nav-text"> 一、在个人电脑上安装与配置 Docker Desktop</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82"><span class="nav-text"> 1. 安装步骤与系统要求</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#macosapple-silicon-%E4%B8%8E-intel-%E8%8A%AF%E7%89%87"><span class="nav-text"> macOS（Apple Silicon 与 Intel 芯片）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#windowswsl-2-%E5%90%8E%E7%AB%AF"><span class="nav-text"> Windows（WSL 2 后端）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-docker-desktop-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2dashboard%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="nav-text"> 2. Docker Desktop 图形界面（Dashboard）核心功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AE%9E%E4%B9%A0%E5%B7%A5%E4%BD%9C%E5%BF%85%E5%A4%87%E7%9A%84%E5%85%B3%E9%94%AE%E8%AE%BE%E7%BD%AE%E4%B8%8E%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5"><span class="nav-text"> 3. 实习工作必备的关键设置与故障排查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E7%94%A8%E4%BA%8E%E5%85%AC%E5%8F%B8%E5%B7%A5%E4%BD%9C%E6%97%B6%E7%9A%84%E5%95%86%E4%B8%9A%E6%8E%88%E6%9D%83%E6%8F%90%E7%A4%BA"><span class="nav-text"> 4. 个人电脑用于公司工作时的商业授权提示</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C-%E9%AB%98%E8%B4%A8%E9%87%8F-docker-%E5%AD%A6%E4%B9%A0%E6%95%99%E7%A8%8B%E7%B2%BE%E9%80%89"><span class="nav-text"> 二、高质量 Docker 学习教程精选</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-1%E5%BF%AB%E9%80%9F%E5%BB%BA%E7%AB%8B%E8%AE%A4%E7%9F%A5%E7%BA%A6-05-%E5%A4%A9"><span class="nav-text"> 阶段 1：快速建立认知（约 0.5 天）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-2%E7%B3%BB%E7%BB%9F%E5%8A%A8%E6%89%8B%E5%AE%9E%E8%B7%B53-%E8%87%B3-7-%E5%A4%A9"><span class="nav-text"> 阶段 2：系统动手实践（3 至 7 天）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-3%E5%8F%AF%E9%80%89%E6%B5%8F%E8%A7%88%E5%99%A8%E5%9C%A8%E7%BA%BF%E5%AE%9E%E9%AA%8C%E5%B9%B3%E5%8F%B0%E8%A1%A5%E5%85%85%E7%BB%83%E4%B9%A0"><span class="nav-text"> 阶段 3：可选浏览器在线实验平台（补充练习）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-4%E5%B7%A5%E7%A8%8B%E8%A7%84%E8%8C%83%E4%B8%8E%E9%95%BF%E6%9C%9F%E9%80%9F%E6%9F%A5%E6%89%8B%E5%86%8C"><span class="nav-text"> 阶段 4：工程规范与长期速查手册</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89-%E7%9C%9F%E5%AE%9E%E4%B8%9A%E5%8A%A1%E5%9C%BA%E6%99%AF-7-%E5%A4%A9%E9%80%9F%E6%88%90%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF"><span class="nav-text"> 三、真实业务场景 7 天速成学习路线</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B-%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E4%B8%8E%E5%AE%8C%E6%95%B4%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="nav-text"> 四、核心概念与完整工作流</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94-%E7%9C%9F%E5%AE%9E%E4%B8%9A%E5%8A%A1%E9%AB%98%E9%A2%91%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-text"> 五、真实业务高频命令速查表</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%B9%E5%99%A8%E7%8A%B6%E6%80%81%E4%B8%8E%E6%97%A5%E5%BF%97%E6%8E%92%E6%9F%A5%E5%AE%9E%E4%B9%A0%E6%97%A5%E5%B8%B8%E6%9C%80%E9%AB%98%E9%A2%91"><span class="nav-text"> 1. 容器状态与日志排查（实习日常最高频）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%BF%9B%E5%85%A5%E8%BF%90%E8%A1%8C%E4%B8%AD%E7%9A%84%E5%AE%B9%E5%99%A8%E8%BF%9B%E8%A1%8C%E6%8E%92%E6%9F%A5"><span class="nav-text"> 2. 进入运行中的容器进行排查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%95%9C%E5%83%8F%E6%9E%84%E5%BB%BA%E4%B8%8E%E5%AE%B9%E5%99%A8%E5%9F%BA%E7%A1%80%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="nav-text"> 3. 镜像构建与容器基础生命周期</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8D%B7%E6%8E%92%E6%9F%A5"><span class="nav-text"> 4. 网络与数据卷排查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-docker-compose-%E5%A4%9A%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C"><span class="nav-text"> 5. Docker Compose 多服务常用操作</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD-%E8%AF%BB%E6%87%82%E7%94%9F%E4%BA%A7%E7%BA%A7-dockerfile-%E7%9A%84-7-%E6%9D%A1%E5%AE%98%E6%96%B9%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="nav-text"> 六、读懂生产级 Dockerfile 的 7 条官方最佳实践</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83-%E5%85%A5%E8%81%8C%E7%AC%AC%E4%B8%80%E5%91%A8%E5%BF%AB%E9%80%9F%E6%91%B8%E6%B8%85%E5%85%AC%E5%8F%B8%E5%AE%B9%E5%99%A8%E6%9E%B6%E6%9E%84%E7%9A%84%E6%A0%B8%E5%AF%B9%E6%B8%85%E5%8D%95"><span class="nav-text"> 七、入职第一周快速摸清公司容器架构的核对清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB-%E5%8F%82%E8%80%83%E6%9D%A5%E6%BA%90"><span class="nav-text"> 八、参考来源</span></a></li></ol></li></ol>
+    </div>
+</div>
+
+            </div>
+        
+    </div>
+</div>
+
+
+                
+            </div>
+        </div>
+
+        <div class="page-main-content-bottom border-box">
+            
+<footer class="footer border-box">
+    <div class="copyright-info info-item">
+    &copy;&nbsp;2026
+    
+            &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">Jie Cao</a>
+        
+    </div>
+
+    <div class="theme-info info-item">
+        Powered by&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;&&nbsp;Theme&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+    </div>
+
+    
+        
+        <div class="deploy-info info-item">
+            
+            This site is deployed on <span class="tooltip" data-tooltip-content="GitHub Pages"><img src="/images/brands/github.png"></span>
+            
+        </div>
+    
+
+    
+
+    
+</footer>
+
+        </div>
+    </div>
+
+    <!-- post tools -->
+    
+        <div class="post-tools right-toc">
+            <div class="post-tools-container border-box">
+    <ul class="post-tools-list border-box">
+        <!-- PC encrypt again -->
+        
+
+        <!-- PC TOC show toggle -->
+        
+            <li class="tools-item flex-center toggle-show-toc">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        <!-- PC go comment -->
+        
+
+        <!-- PC full screen -->
+        <li class="tools-item flex-center full-screen">
+            <i class="fa-solid fa-expand"></i>
+        </li>
+    </ul>
+</div>
+
+        </div>
+    
+
+    <!-- side tools -->
+    <div class="side-tools">
+        <div class="side-tools-container border-box ">
+    <ul class="side-tools-list side-tools-show-handle border-box">
+        <li class="tools-item tool-font-adjust-plus flex-center">
+            <i class="fas fa-search-plus"></i>
+        </li>
+
+        <li class="tools-item tool-font-adjust-minus flex-center">
+            <i class="fas fa-search-minus"></i>
+        </li>
+
+        <!-- toggle mode -->
+        
+            <li class="tools-item tool-toggle-theme-mode flex-center">
+                <i class="fas fa-moon"></i>
+            </li>
+        
+
+        <!-- rss -->
+        
+
+        <!-- to bottom -->
+        <li class="tools-item tool-scroll-to-bottom flex-center">
+            <i class="fas fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="exposed-tools-list border-box">
+        
+            <li class="tools-item toggle-show-toc-tablet flex-center">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        
+
+        <li class="tools-item tool-toggle-show flex-center">
+            <i class="fas fa-cog fa-spin"></i>
+        </li>
+
+        <li class="tools-item tool-scroll-to-top flex-center show-arrow">
+            <i class="arrow fas fa-arrow-up"></i>
+            <span class="percent"></span>
+        </li>
+    </ul>
+</div>
+
+    </div>
+
+    <!-- image mask -->
+    <div class="zoom-in-image-mask">
+    <img class="zoom-in-image">
+</div>
+
+
+    <!-- local search -->
+    
+        <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+          <span class="search-input-field-pre">
+            <i class="fas fa-keyboard"></i>
+          </span>
+            <div class="search-input-container">
+                <input autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="off"
+                       placeholder="Search..."
+                       spellcheck="false"
+                       type="search"
+                       class="search-input"
+                >
+            </div>
+            <span class="close-popup-btn">
+                <i class="fas fa-times"></i>
+            </span>
+        </div>
+        <div id="search-result">
+            <div id="no-result">
+                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+    <!-- tablet toc -->
+    
+        <div class="tablet-post-toc-mask">
+            <div class="tablet-post-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#docker-%E5%AD%A6%E4%B9%A0"><span class="nav-text"> Docker 学习</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80-%E5%9C%A8%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E4%B8%8A%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE-docker-desktop"><span class="nav-text"> 一、在个人电脑上安装与配置 Docker Desktop</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82"><span class="nav-text"> 1. 安装步骤与系统要求</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#macosapple-silicon-%E4%B8%8E-intel-%E8%8A%AF%E7%89%87"><span class="nav-text"> macOS（Apple Silicon 与 Intel 芯片）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#windowswsl-2-%E5%90%8E%E7%AB%AF"><span class="nav-text"> Windows（WSL 2 后端）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-docker-desktop-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2dashboard%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="nav-text"> 2. Docker Desktop 图形界面（Dashboard）核心功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AE%9E%E4%B9%A0%E5%B7%A5%E4%BD%9C%E5%BF%85%E5%A4%87%E7%9A%84%E5%85%B3%E9%94%AE%E8%AE%BE%E7%BD%AE%E4%B8%8E%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5"><span class="nav-text"> 3. 实习工作必备的关键设置与故障排查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%B8%AA%E4%BA%BA%E7%94%B5%E8%84%91%E7%94%A8%E4%BA%8E%E5%85%AC%E5%8F%B8%E5%B7%A5%E4%BD%9C%E6%97%B6%E7%9A%84%E5%95%86%E4%B8%9A%E6%8E%88%E6%9D%83%E6%8F%90%E7%A4%BA"><span class="nav-text"> 4. 个人电脑用于公司工作时的商业授权提示</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C-%E9%AB%98%E8%B4%A8%E9%87%8F-docker-%E5%AD%A6%E4%B9%A0%E6%95%99%E7%A8%8B%E7%B2%BE%E9%80%89"><span class="nav-text"> 二、高质量 Docker 学习教程精选</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-1%E5%BF%AB%E9%80%9F%E5%BB%BA%E7%AB%8B%E8%AE%A4%E7%9F%A5%E7%BA%A6-05-%E5%A4%A9"><span class="nav-text"> 阶段 1：快速建立认知（约 0.5 天）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-2%E7%B3%BB%E7%BB%9F%E5%8A%A8%E6%89%8B%E5%AE%9E%E8%B7%B53-%E8%87%B3-7-%E5%A4%A9"><span class="nav-text"> 阶段 2：系统动手实践（3 至 7 天）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-3%E5%8F%AF%E9%80%89%E6%B5%8F%E8%A7%88%E5%99%A8%E5%9C%A8%E7%BA%BF%E5%AE%9E%E9%AA%8C%E5%B9%B3%E5%8F%B0%E8%A1%A5%E5%85%85%E7%BB%83%E4%B9%A0"><span class="nav-text"> 阶段 3：可选浏览器在线实验平台（补充练习）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-4%E5%B7%A5%E7%A8%8B%E8%A7%84%E8%8C%83%E4%B8%8E%E9%95%BF%E6%9C%9F%E9%80%9F%E6%9F%A5%E6%89%8B%E5%86%8C"><span class="nav-text"> 阶段 4：工程规范与长期速查手册</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89-%E7%9C%9F%E5%AE%9E%E4%B8%9A%E5%8A%A1%E5%9C%BA%E6%99%AF-7-%E5%A4%A9%E9%80%9F%E6%88%90%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF"><span class="nav-text"> 三、真实业务场景 7 天速成学习路线</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B-%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E4%B8%8E%E5%AE%8C%E6%95%B4%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="nav-text"> 四、核心概念与完整工作流</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94-%E7%9C%9F%E5%AE%9E%E4%B8%9A%E5%8A%A1%E9%AB%98%E9%A2%91%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-text"> 五、真实业务高频命令速查表</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%B9%E5%99%A8%E7%8A%B6%E6%80%81%E4%B8%8E%E6%97%A5%E5%BF%97%E6%8E%92%E6%9F%A5%E5%AE%9E%E4%B9%A0%E6%97%A5%E5%B8%B8%E6%9C%80%E9%AB%98%E9%A2%91"><span class="nav-text"> 1. 容器状态与日志排查（实习日常最高频）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%BF%9B%E5%85%A5%E8%BF%90%E8%A1%8C%E4%B8%AD%E7%9A%84%E5%AE%B9%E5%99%A8%E8%BF%9B%E8%A1%8C%E6%8E%92%E6%9F%A5"><span class="nav-text"> 2. 进入运行中的容器进行排查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%95%9C%E5%83%8F%E6%9E%84%E5%BB%BA%E4%B8%8E%E5%AE%B9%E5%99%A8%E5%9F%BA%E7%A1%80%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="nav-text"> 3. 镜像构建与容器基础生命周期</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8D%B7%E6%8E%92%E6%9F%A5"><span class="nav-text"> 4. 网络与数据卷排查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-docker-compose-%E5%A4%9A%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C"><span class="nav-text"> 5. Docker Compose 多服务常用操作</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD-%E8%AF%BB%E6%87%82%E7%94%9F%E4%BA%A7%E7%BA%A7-dockerfile-%E7%9A%84-7-%E6%9D%A1%E5%AE%98%E6%96%B9%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="nav-text"> 六、读懂生产级 Dockerfile 的 7 条官方最佳实践</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83-%E5%85%A5%E8%81%8C%E7%AC%AC%E4%B8%80%E5%91%A8%E5%BF%AB%E9%80%9F%E6%91%B8%E6%B8%85%E5%85%AC%E5%8F%B8%E5%AE%B9%E5%99%A8%E6%9E%B6%E6%9E%84%E7%9A%84%E6%A0%B8%E5%AF%B9%E6%B8%85%E5%8D%95"><span class="nav-text"> 七、入职第一周快速摸清公司容器架构的核对清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB-%E5%8F%82%E8%80%83%E6%9D%A5%E6%BA%90"><span class="nav-text"> 八、参考来源</span></a></li></ol></li></ol>
+    </div>
+</div>
+
+            </div>
+        </div>
+    
+</main>
+
+
+
+
+
+<!-- common js -->
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/header-shrink.js"></script>
+
+<script src="/js/back2top.js"></script>
+
+<script src="/js/toggle-theme.js"></script>
+
+<script src="/js/code-block.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script src="/js/libs/anime.min.js"></script>
+
+
+<!-- local search -->
+
+    
+<script src="/js/local-search.js"></script>
+
+
+
+<!-- lazyload -->
+
+    
+<script src="/js/lazyload.js"></script>
+
+
+
+<div class="pjax">
+    <!-- home page -->
+    
+
+    <!-- post page -->
+    
+        <!-- post-helper -->
+        
+<script src="/js/post/post-helper.js"></script>
+
+
+        <!-- toc -->
+        
+            
+<script src="/js/post/toc.js"></script>
+
+        
+
+        <!-- copyright-info -->
+        
+
+        <!-- share -->
+        
+            
+<script src="/js/post/share.js"></script>
+
+        
+    
+
+    <!-- categories page -->
+    
+
+    <!-- links page -->
+    
+
+    <!-- photos page -->
+    
+
+    <!-- tools page -->
+    
+</div>
+
+<!-- mermaid -->
+
+
+<!-- pjax -->
+
+    
+<script src="/js/libs/pjax.min.js"></script>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        window.pjax = new Pjax({
+            selectors: [
+                'head title',
+                '.page-container',
+                '.pjax'
+            ],
+            history: true,
+            debug: false,
+            cacheBust: false,
+            timeout: 0,
+            analytics: false,
+            currentUrlFullReload: false,
+            scrollRestoration: false,
+        });
+
+        document.addEventListener('pjax:send', () => {
+            KEEP.utils.pjaxProgressBarStart()
+        });
+
+        document.addEventListener('pjax:complete', () => {
+            KEEP.utils.pjaxProgressBarEnd()
+            window.pjax.executeScripts(document.querySelectorAll('script[data-pjax], .pjax script'))
+            KEEP.initExecute()
+        });
+    });
+</script>
+
+
+
+
+</body>
+</html>
